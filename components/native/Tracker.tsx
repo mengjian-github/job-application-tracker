@@ -395,41 +395,41 @@ export default function Tracker({ strings }: { strings: UiStrings }) {
             <form className="jt-form" onSubmit={saveApp}>
               <div className="jt-field">
                 <label htmlFor="f-company">{s.labelCompany}</label>
-                <input id="f-company" value={form.company} onChange={(e) => setForm({ ...form, company: e.target.value })} required />
+                <input id="f-company" data-tool-input="company" value={form.company} onChange={(e) => setForm({ ...form, company: e.target.value })} required />
               </div>
               <div className="jt-field">
                 <label htmlFor="f-role">{s.labelRole}</label>
-                <input id="f-role" value={form.role} onChange={(e) => setForm({ ...form, role: e.target.value })} required />
+                <input id="f-role" data-tool-input="role" value={form.role} onChange={(e) => setForm({ ...form, role: e.target.value })} required />
               </div>
               <div className="jt-field">
                 <label htmlFor="f-stage">{s.labelStage}</label>
-                <select id="f-stage" value={form.stage} onChange={(e) => setForm({ ...form, stage: e.target.value as Stage })}>
+                <select id="f-stage" data-tool-input="stage" value={form.stage} onChange={(e) => setForm({ ...form, stage: e.target.value as Stage })}>
                   {STAGES.map((st) => <option key={st} value={st}>{st}</option>)}
                 </select>
               </div>
               <div className="jt-field">
                 <label htmlFor="f-applied">{s.labelApplied}</label>
-                <input id="f-applied" type="date" value={form.applied} onChange={(e) => setForm({ ...form, applied: e.target.value })} />
+                <input id="f-applied" data-tool-input="applied-date" type="date" value={form.applied} onChange={(e) => setForm({ ...form, applied: e.target.value })} />
               </div>
               <div className="jt-field">
                 <label htmlFor="f-contact">{s.labelContact}</label>
-                <input id="f-contact" value={form.contact} onChange={(e) => setForm({ ...form, contact: e.target.value })} />
+                <input id="f-contact" data-tool-input="contact" value={form.contact} onChange={(e) => setForm({ ...form, contact: e.target.value })} />
               </div>
               <div className="jt-field">
                 <label htmlFor="f-resume">{s.labelResume}</label>
-                <input id="f-resume" value={form.resume} onChange={(e) => setForm({ ...form, resume: e.target.value })} />
+                <input id="f-resume" data-tool-input="resume-version" value={form.resume} onChange={(e) => setForm({ ...form, resume: e.target.value })} />
               </div>
               <div className="jt-field jt-field-wide">
                 <label htmlFor="f-jd">{s.labelJd}</label>
-                <textarea id="f-jd" value={form.jd} placeholder={s.placeholderJd} onChange={(e) => setForm({ ...form, jd: e.target.value })} />
+                <textarea id="f-jd" data-tool-input="jd-url" value={form.jd} placeholder={s.placeholderJd} onChange={(e) => setForm({ ...form, jd: e.target.value })} />
               </div>
               <div className="jt-field">
                 <label htmlFor="f-next">{s.labelNext}</label>
-                <input id="f-next" value={form.next} placeholder={s.placeholderNext} onChange={(e) => setForm({ ...form, next: e.target.value })} />
+                <input id="f-next" data-tool-input="next-action" value={form.next} placeholder={s.placeholderNext} onChange={(e) => setForm({ ...form, next: e.target.value })} />
               </div>
               <div className="jt-field">
                 <label htmlFor="f-nextdate">{s.labelNextDate}</label>
-                <input id="f-nextdate" type="date" value={form.nextDate} onChange={(e) => setForm({ ...form, nextDate: e.target.value })} />
+                <input id="f-nextdate" data-tool-input="due-date" type="date" value={form.nextDate} onChange={(e) => setForm({ ...form, nextDate: e.target.value })} />
               </div>
               <div className="jt-form-actions">
                 <button type="submit" className="jt-btn jt-btn-primary">{editing ? s.saveEdit : s.save}</button>
