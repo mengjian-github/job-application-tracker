@@ -26,7 +26,7 @@ export const capabilityContracts: CapabilityContract[] = [
     title: "Job application tracker",
     summary:
       "Keep every application, its stage and the next action in one board, on this device.",
-    operation: "track",
+    operation: "save-application",
     params: {},
     execution: "client",
     privacy: "in-browser",
@@ -51,14 +51,27 @@ export const capabilityContracts: CapabilityContract[] = [
         id: "stage",
         kind: "select",
         label: "Stage",
-        options: STAGES.map((stage) => ({ value: stage, label: stage })),
-        defaultValue: "Applied",
+        options: STAGES.map((s) => ({ value: s.toLowerCase(), label: s })),
+        defaultValue: "applied",
+      },
+      {
+        id: "due-date",
+        kind: "text",
+        label: "Due date",
+        placeholder: "Example: 2026-12-25",
       },
       {
         id: "next",
         kind: "text",
         label: "Next action",
         placeholder: "Example: Send follow-up email",
+      },
+      {
+        id: "notes",
+        kind: "text",
+        label: "Notes",
+        multiline: true,
+        placeholder: "Example: Follow up with the recruiter",
       },
     ],
     outputs: [
@@ -85,8 +98,13 @@ export const capabilityRunners: Record<string, CapabilityRunner> = {
   "job-application-tracker": async (values) => {
     const company = typeof values.company === "string" ? values.company.trim() : "";
     const role = typeof values.role === "string" ? values.role.trim() : "";
+    const stageRaw =
+      typeof values.stage === "string" && values.stage ? values.stage : "applied";
     const stage =
-      typeof values.stage === "string" && values.stage ? values.stage : "Applied";
+      stageRaw.charAt(0).toUpperCase() + stageRaw.slice(1).toLowerCase();
+    const dueDate =
+      typeof values["due-date"] === "string" ? values["due-date"].trim() : "";
+    const notes = typeof values.notes === "string" ? values.notes.trim() : "";
     const next = typeof values.next === "string" ? values.next.trim() : "";
 
     if (!company || !role) {
@@ -115,7 +133,7 @@ export const capabilityRunners: Record<string, CapabilityRunner> = {
         resume: "",
         jd: "",
         next: next || "No next action yet",
-        nextDate: "",
+        nextDate: dueDate,
       };
       store = { ...store, apps: [...store.apps, app] };
       saveStore(store);
@@ -129,14 +147,31 @@ export const capabilityRunners: Record<string, CapabilityRunner> = {
       { cells: ["Company", company] },
       { cells: ["Role", role] },
       { cells: ["Stage", stage] },
+      { cells: ["Due date", dueDate || "—"] },
       { cells: ["Next action", next || "No next action yet"] },
+      { cells: ["Notes", notes || "—"] },
     ];
+
+    // Cell-safe CSV: every field quoted, inner quotes doubled, so commas,
+    // quotes and line breaks inside a field never break a spreadsheet cell.
+    const cell = (v: string) => `"${v.replace(/"/g, '""')}"`;
+    const csvText = `Company,Role,Stage,Due date,Next action,Notes\n${[
+      company,
+      role,
+      stage,
+      dueDate,
+      next || "No next action yet",
+      notes,
+    ]
+      .map(cell)
+      .join(",")}`;
 
     return {
       status: "success",
       message: `Saved ${company} — ${role} on this device.`,
       value: { label: "Applications tracked", value: `${total} on the board` },
       table: { columns: ["Field", "Value"], rows, total: rows.length },
+      text: csvText,
     };
   },
 };

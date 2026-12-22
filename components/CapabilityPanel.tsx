@@ -87,6 +87,10 @@ export default function CapabilityPanel({
             const common = {
               id,
               "data-input": input.id,
+              "data-tool-input": input.id,
+              ...(input.kind === "select" && input.id === "stage"
+                ? { "data-stage-switch": "" }
+                : {}),
               required: input.required,
               placeholder: input.placeholder,
               "aria-describedby": input.help ? `${id}-help` : undefined,
