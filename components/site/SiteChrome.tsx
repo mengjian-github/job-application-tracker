@@ -11,6 +11,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import "./chrome.css";
 import { useState, type CSSProperties } from "react";
 import type { SiteConfig } from "@/lib/site-config";
 

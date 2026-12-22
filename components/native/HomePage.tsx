@@ -4,6 +4,7 @@ import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import CapabilityBoard from "./CapabilityBoard";
 import SectionItems from "./SectionItems";
 import { siteConfig } from "@/lib/site-config";
+import type { NativeRouteProps } from "./registry";
 
 const config = siteConfig;
 
@@ -14,21 +15,17 @@ type Section = {
   items?: (string | { title: string; body?: string })[];
 };
 
-/** FAQ entries live in the content file under `faq`. */
 type FaqItem = { question: string; answer: string };
 
-export default function HomePage({
-  content,
-  currentPath,
-}: {
-  content: Record<string, unknown>;
-  currentPath: string;
-}) {
-  const sections = (content.sections ?? []) as Section[];
+type LinkGroup = { title: string; items: { title: string; href: string }[] };
+
+export default function HomePage({ route, content }: NativeRouteProps) {
+  const currentPath = route.path;
+  const sections = (content.sections ?? []) as unknown as Section[];
   const faq = (content.faq ?? []) as FaqItem[];
   const hero = content as { title?: string; h1?: string; heroText?: string; eyebrow?: string };
   const ctas = (hero as { ctas?: { label: string; href: string }[] }).ctas ?? [];
-  const links = (content.links ?? []) as { title: string; items: { title: string; href: string }[] }[];
+  const links = ((content as unknown as { links?: LinkGroup[] }).links) ?? [];
 
   return (
     <div className="jt-page">
