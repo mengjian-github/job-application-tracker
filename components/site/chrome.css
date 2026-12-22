@@ -410,6 +410,40 @@
   border: 0;
 }
 
+/* ------------------------------------------------------- hero actions -- */
+/* The main actions wrap in one row with a real gap, and the current page's
+   action reads as selected (filled accent) against the rest (outlined). */
+.jt-hero-ctas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-top: var(--space-5);
+}
+
+.jt-hero-action {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  color: var(--ink);
+}
+
+.jt-hero-action:hover {
+  background: var(--surface-alt);
+  border-color: var(--secondary);
+  color: var(--ink);
+}
+
+.jt-hero-action--current,
+.jt-hero-action[aria-current="page"] {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--on-accent);
+}
+
+/* the working tool panel leads the home page, inside the same shell edge */
+.jt-tool {
+  padding-top: var(--space-6);
+}
+
 /* ---------------------------------------------------------------- hero -- */
 .jt-hero {
   background: var(--surface-alt);
@@ -943,10 +977,11 @@
 .jt-toggle {
   grid-column: 1 / -1;
   display: inline-flex;
-  gap: var(--space-2);
+  gap: var(--space-4);
   justify-self: start;
   padding: 4px;
   background: var(--surface-alt);
+  border: 1px solid var(--line);
   border-radius: var(--radius-control);
 }
 
@@ -967,10 +1002,18 @@
   color: var(--ink);
 }
 
-.jt-toggle-btn[aria-pressed="true"] {
+/* Unselected labels get their own filled surface, the selected one the accent
+   fill and heavier weight, so the two read apart at a glance. */
+.jt-toggle-btn[aria-pressed="false"] {
   background: var(--surface);
-  color: var(--ink);
-  border: 1px solid var(--line);
+  color: var(--ink-muted);
+}
+
+.jt-toggle-btn[aria-pressed="true"] {
+  background: var(--accent);
+  color: var(--on-accent);
+  border: 1px solid var(--accent);
+  font-weight: 700;
 }
 
 .jt-tier {

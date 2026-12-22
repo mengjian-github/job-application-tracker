@@ -110,7 +110,7 @@
       "items": [
         {
           "title": "Paying for Pro",
-          "body": "Stripe runs the checkout and sets cookies for that session. Its rules are in [Stripe's cookie policy](https://www.stripe.com/legal/cookies-policy)."
+          "body": " Stripe runs the checkout and sets cookies for that session. Its rules are in [Stripe's cookie policy](https://www.stripe.com/legal/cookies-policy)."
         },
         {
           "title": "Signing in",

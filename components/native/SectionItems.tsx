@@ -10,7 +10,11 @@ export default function SectionItems({ items }: { items: Item[] }) {
         return (
           <li key={i}>
             <span className="jt-item-title">{renderCopy(item.title, `${i}-t`)}</span>
-            {item.body ? <span className="jt-item-body">{renderCopy(item.body, `${i}-`)}</span> : null}
+            {item.body ? (
+              <span className="jt-item-body">
+                {renderCopy(item.body, `${i}-`)}
+              </span>
+            ) : null}
           </li>
         );
       })}

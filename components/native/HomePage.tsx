@@ -1,11 +1,9 @@
 import { renderCopy } from "@/lib/copy";
 import Link from "next/link";
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
-import { strings } from "@/lib/ui-strings";
-import { siteConfig } from "@/lib/site-config";
-import Tracker from "./Tracker";
-
+import CapabilityBoard from "./CapabilityBoard";
 import SectionItems from "./SectionItems";
+import { siteConfig } from "@/lib/site-config";
 
 const config = siteConfig;
 
@@ -16,30 +14,52 @@ type Section = {
   items?: (string | { title: string; body?: string })[];
 };
 
-export default function HomePage({ content }: { content: Record<string, unknown> }) {
+/** FAQ entries live in the content file under `faq`. */
+type FaqItem = { question: string; answer: string };
+
+export default function HomePage({
+  content,
+  currentPath,
+}: {
+  content: Record<string, unknown>;
+  currentPath: string;
+}) {
   const sections = (content.sections ?? []) as Section[];
-  const faq = (content.faq ?? []) as { question: string; answer: string }[];
-  const hero = content as {
-    title?: string;
-    h1?: string;
-    description?: string;
-    heroText?: string;
-    eyebrow?: string;
-    ctas?: { label: string; href: string }[];
-  };
+  const faq = (content.faq ?? []) as FaqItem[];
+  const hero = content as { title?: string; h1?: string; heroText?: string; eyebrow?: string };
+  const ctas = (hero as { ctas?: { label: string; href: string }[] }).ctas ?? [];
+  const links = (content.links ?? []) as { title: string; items: { title: string; href: string }[] }[];
 
   return (
     <div className="jt-page">
       <SiteHeader config={config} />
       <main id="jt-main">
+        {/* The working tool leads the first screen: the capability panel is
+            the first thing a visitor can use, and the tracker board follows
+            it. */}
+        <div className="jt-tool">
+          <div className="jt-shell jt-shell--panel" id="tool">
+            <CapabilityBoard />
+          </div>
+        </div>
         <div className="jt-hero">
           <div className="jt-shell">
             <h1>{hero.h1 ?? hero.title}</h1>
-            {hero.heroText ? <p className="jt-hero-lede">{renderCopy(hero.heroText)}</p> : null}
+            {hero.heroText ? <p className="jt-hero-lede">{hero.heroText}</p> : null}
+            {ctas.length ? (
+              <div className="jt-hero-ctas" role="group" aria-label="Main actions">
+                {ctas.map((cta) => (
+                  <Link
+                    key={cta.href}
+                    href={cta.href}
+                    className={`jt-btn jt-btn-primary jt-hero-action${currentPath === cta.href ? " jt-hero-action--current" : ""}`}
+                  >
+                    {cta.label}
+                  </Link>
+                ))}
+              </div>
+            ) : null}
           </div>
-        </div>
-        <div className="jt-shell">
-          <Tracker strings={strings} />
         </div>
 
         {sections.map((sec) => (
@@ -51,6 +71,19 @@ export default function HomePage({ content }: { content: Record<string, unknown>
                 ))
               : null}
             {sec.items?.length ? <SectionItems items={sec.items} /> : null}
+          </section>
+        ))}
+
+        {links.map((group) => (
+          <section
+            key={group.title}
+            className="jt-section jt-section--links jt-shell"
+            aria-labelledby={`links-${group.title.replace(/\s+/g, "-").toLowerCase()}`}
+          >
+            <h2 id={`links-${group.title.replace(/\s+/g, "-").toLowerCase()}`}>{group.title}</h2>
+            <SectionItems
+              items={group.items.map((item) => ({ title: item.title, body: item.href }))}
+            />
           </section>
         ))}
 
@@ -82,3 +115,4 @@ export default function HomePage({ content }: { content: Record<string, unknown>
     </div>
   );
 }
+
