@@ -1,5 +1,6 @@
 @import "tailwindcss";
 @import "./frame-theme.css";
+@import "../components/site/chrome.css";
 
 /* This site's stylesheet. Geometry is the platform's (app/frame.css); the look
    is the site's: deep-green ink ground, warm paper surfaces, amber as the

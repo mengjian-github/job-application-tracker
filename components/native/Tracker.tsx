@@ -259,7 +259,7 @@ export default function Tracker({ strings }: { strings: UiStrings }) {
   const statusId = "jt-status";
 
   return (
-    <section id="tool" className="jt-tool" aria-label={s.statusLabel} data-shipsite-tool="application-tracker" data-operation="track" data-state={store.apps.length === 0 ? "empty" : "result"}>
+    <section id="tool" className="jt-tool" aria-label={s.statusLabel} data-shipsite-tool="application-tracker" data-capability="job-application-tracker" data-operation="track" data-state={store.apps.length === 0 ? "empty" : "result"}>
       <div className="jt-tool-tabs" role="tablist" aria-label={s.tabsLabel}>
         {(
           [
