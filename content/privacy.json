@@ -1,0 +1,187 @@
+{
+  "title": "Privacy Policy — Job Application Tracker",
+  "description": "What Job Application Tracker stores, what it never sends, and what each service that touches this site sees. Your applications stay on your device.",
+  "h1": "Privacy Policy",
+  "heroText": "Job Application Tracker runs in your browser. Your applications, notes and resume labels are stored on your own device and are never sent to our servers. This policy explains what each service around this site does see.",
+  "ctas": [
+    {
+      "label": "Back to the tracker",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "summary",
+      "title": "The short version",
+      "body": "Your job search data stays on your device. Nothing you type into the tracker — company names, job descriptions, notes, contacts, resume versions — leaves your browser unless you export it yourself. No account is required for the free tool.",
+      "items": [
+        {
+          "title": "On your device",
+          "body": "Applications, resume labels and drafts are stored in your browser's local storage. They survive reloads and stay on that device until you clear them."
+        },
+        {
+          "title": "Never sent to us",
+          "body": "Your notes, contact details and job descriptions are never uploaded to our servers. We have no database holding your applications."
+        },
+        {
+          "title": "What we do see",
+          "body": "Page visits in aggregate, messages you send through the contact form, and payment details handled by Stripe when you buy Pro."
+        },
+        {
+          "title": "Your move",
+          "body": "Export your data to CSV at any time, or clear everything with one action. Both are on the tracker itself."
+        }
+      ]
+    },
+    {
+      "id": "what-we-store",
+      "title": "What this site stores",
+      "body": "Three kinds of data touch this site. Each one is handled differently, and none of them includes your application records.",
+      "table": {
+        "caption": "Data this site handles",
+        "columns": [
+          "Kind of data",
+          "Where it lives",
+          "Who can see it"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Applications, notes, resume labels, drafts",
+              "Your browser, on your device",
+              "Only you, until you clear it or export it"
+            ],
+            "status": "working",
+            "recordKey": "privacy-app-data",
+            "evidenceRefs": [
+              "ev_269"
+            ],
+            "observedAt": "2026-12-22",
+            "sourceUrl": "https://developer.mozilla.org/en-US/docs/Web/API/Web_Storage_API"
+          },
+          {
+            "cells": [
+              "Aggregate page visits",
+              "Cloudflare's analytics",
+              "Cloudflare and the site owner, as totals"
+            ],
+            "status": "working",
+            "recordKey": "privacy-analytics",
+            "evidenceRefs": [
+              "ev_276"
+            ],
+            "observedAt": "2026-12-22",
+            "sourceUrl": "https://www.cloudflare.com/en-au/web-analytics"
+          },
+          {
+            "cells": [
+              "Contact form messages",
+              "The site's own backend",
+              "The site owner"
+            ],
+            "status": "working",
+            "recordKey": "privacy-contact",
+            "evidenceRefs": [
+              "ev_276"
+            ],
+            "observedAt": "2026-12-22",
+            "sourceUrl": "https://job-application-tracker.net/contact/"
+          },
+          {
+            "cells": [
+              "Payment details",
+              "Stripe's checkout",
+              "Stripe and the payment processor; never our servers"
+            ],
+            "status": "working",
+            "recordKey": "privacy-payment",
+            "evidenceRefs": [
+              "ev_256"
+            ],
+            "observedAt": "2026-12-22",
+            "sourceUrl": "https://www.stripe.com/legal/privacy"
+          }
+        ],
+        "lastCheckedAt": "2026-12-22"
+      }
+    },
+    {
+      "id": "services",
+      "title": "Services around this site",
+      "body": "A few third-party services run parts of this site. Each one only touches what its job requires.",
+      "items": [
+        {
+          "title": "Cloudflare",
+          "body": "Hosts the site and provides cookieless aggregate analytics. See [Cloudflare's privacy policy](https://www.cloudflare.com/privacy-policy)."
+        },
+        {
+          "title": "Google sign-in",
+          "body": "Only if you choose to sign in. Google shares your name and email address with us so we can map your account; Google's handling of your data follows [Google's privacy policy](https://policies.google.com/privacy)."
+        },
+        {
+          "title": "Stripe",
+          "body": "Processes payments for the Pro plan. Card details go to Stripe, not to this site. See [Stripe's privacy policy](https://www.stripe.com/legal/privacy)."
+        }
+      ]
+    },
+    {
+      "id": "your-rights",
+      "title": "Your choices",
+      "body": "You are in control of everything the tracker holds.",
+      "items": [
+        {
+          "title": "Export",
+          "body": "Download your applications as a CSV file from the tracker. The export keeps commas, quotes and line breaks safe inside their cells."
+        },
+        {
+          "title": "Clear",
+          "body": "One explicit action wipes every application from your device. It cannot be undone, so export first if you want a copy."
+        },
+        {
+          "title": "Delete a message",
+          "body": "If you sent us something through the contact form and want it gone, write to us through [the contact page](/contact/) and we will delete it."
+        },
+        {
+          "title": "Decline cookies",
+          "body": "The analytics here run without cookies or device identifiers. There is nothing to decline — see [what this site stores](/cookies/)."
+        }
+      ]
+    },
+    {
+      "id": "your-files",
+      "title": "Your Files",
+      "body": "Processing that runs on your device uploads no file. The site records only an anonymous summary of each job (such as its length, format and whether it succeeded), never a file's content or name."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Does my resume or job description ever leave my device?",
+      "answer": "No. The tracker runs entirely in your browser. Resume versions, job descriptions, notes and contact details stay in local storage on your device. Nothing is uploaded when you add, edit or delete an application."
+    },
+    {
+      "question": "What if I want all my data deleted?",
+      "answer": "Clear your applications from the tracker itself, which removes them from your device immediately. If you sent a message through the contact form, ask us to delete it via the contact page. Payment records Stripe keeps for tax reasons are covered by Stripe's own policy."
+    },
+    {
+      "question": "Do you sell my data?",
+      "answer": "No. There is no application data on our servers to sell, and we do not sell contact details either. The site shows no advertising."
+    },
+    {
+      "question": "Is the free tracker really free?",
+      "answer": "Yes. The core tracker — adding applications, the Today view, the board, CSV import and export — costs nothing and needs no sign-in. The Pro plan is optional and described on the pricing page."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Privacy Policy — Job Application Tracker",
+    "description": "What Job Application Tracker stores, what it never sends, and what each service that touches this site sees.",
+    "url": "https://job-application-tracker.net/privacy/",
+    "isPartOf": {
+      "@type": "WebSite",
+      "name": "Job Application Tracker",
+      "url": "https://job-application-tracker.net/"
+    }
+  }
+}

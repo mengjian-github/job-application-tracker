@@ -1,0 +1,1114 @@
+{
+  "title": "Job Application Tracker — No Sign-Up, Data Stays on Your Device",
+  "description": "Track job applications without signing up. See today's follow-ups, switch stages, draft follow-up emails and import your spreadsheet by CSV. Data stays on your device.",
+  "brandName": "Job Application Tracker",
+  "domain": "job-application-tracker.net",
+  "language": "en",
+  "locales": [],
+  "routes": [
+    {
+      "path": "/",
+      "contentKey": "home",
+      "title": "Job Application Tracker — No Sign-Up, Data Stays on Your Device",
+      "description": "Track every job application free with no sign-up. A Today view of who to follow up, CSV import and export, copy-only email drafts. Your data stays on your device.",
+      "index": true,
+      "canonical": "/",
+      "navLabel": "Home",
+      "role": "home",
+      "routeArchetype": "home_tool",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/",
+      "coverageMode": "direct_screen",
+      "representativeScreenId": null,
+      "designIrHash": "60816630ac11027376abc0f1a528fb8461f585117bf365a9f560fd54b8a84e18",
+      "requiredStates": [
+        "empty",
+        "selected_or_uploaded",
+        "processing",
+        "success",
+        "validation_error",
+        "runtime_error",
+        "reset"
+      ],
+      "requiredActions": [
+        "select_or_upload",
+        "preview_source",
+        "start_or_confirm_processing",
+        "preview_result",
+        "download",
+        "replace_or_reset"
+      ],
+      "copyContractRef": "copy:df092f069f981c56fe9f26d056e815b8d4581b39a1da4db331dfd5aa25405b7d",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-22"
+    },
+    {
+      "path": "/pricing/",
+      "contentKey": "pricing",
+      "title": "Job Application Tracker Pricing — Free and Pro Plans",
+      "description": "Job Application Tracker is free for as many applications as you need. Pro adds local resume keyword comparisons: $9 a month or $72 a year. Cancel anytime.",
+      "index": true,
+      "canonical": "/pricing/",
+      "navLabel": "Pricing",
+      "role": "pricing",
+      "routeArchetype": "pricing",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/pricing/",
+      "coverageMode": "direct_screen",
+      "representativeScreenId": null,
+      "designIrHash": "cf6b557bfde8bd0984ca40189a32ec8b2098c3649e6c62b1454863ce693dcff9",
+      "requiredStates": [
+        "plans_ready",
+        "checkout_unavailable_or_removed"
+      ],
+      "requiredActions": [
+        "inspect_plan_limits",
+        "select_plan_or_contact"
+      ],
+      "copyContractRef": "copy:942104c57770db64e12242017fb639c200f17e4d2113c5e92691eed65741109b",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-22"
+    },
+    {
+      "path": "/contact/",
+      "contentKey": "contact",
+      "title": "Contact — Job Application Tracker",
+      "description": "Report a wrong result, a missing feature, a Pro billing question or a privacy request. Say what you entered and what you expected, and the owner will take it from there.",
+      "index": true,
+      "canonical": "/contact/",
+      "navLabel": "Contact",
+      "role": "contact",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/contact/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "cf6b557bfde8bd0984ca40189a32ec8b2098c3649e6c62b1454863ce693dcff9",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:7b7f7bda08a27869098be78110b062966d10f245d5e9645a0b4ea50c48c4bddc",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-22"
+    },
+    {
+      "path": "/privacy/",
+      "contentKey": "privacy",
+      "title": "Privacy Policy — Job Application Tracker",
+      "description": "What Job Application Tracker stores, what it never sends, and what each service that touches this site sees. Your applications stay on your device.",
+      "index": true,
+      "canonical": "/privacy/",
+      "navLabel": "Privacy Policy — Job Application Tracker",
+      "routeArchetype": "legal",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/privacy/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "cf6b557bfde8bd0984ca40189a32ec8b2098c3649e6c62b1454863ce693dcff9",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:d468ae8293c550ea90c55989ad308295a64c86c19089ca17421a8f4e4d0eaf6d",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-22"
+    },
+    {
+      "path": "/terms/",
+      "contentKey": "terms",
+      "title": "Terms of Service — Job Application Tracker",
+      "description": "The terms for using Job Application Tracker: what the free tool grants, what Pro adds, how payments and cancellations work, and the limits that apply.",
+      "index": true,
+      "canonical": "/terms/",
+      "navLabel": "Terms of Service — Job Application Tracker",
+      "routeArchetype": "legal",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/terms/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "cf6b557bfde8bd0984ca40189a32ec8b2098c3649e6c62b1454863ce693dcff9",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:417b6b5e700aa9f4e6ef528cbd4c80502cf50575e218d905e6174c2e9561ad74",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-22"
+    },
+    {
+      "path": "/cookies/",
+      "contentKey": "cookies",
+      "title": "Cookies — Job Application Tracker",
+      "description": "Job Application Tracker sets no advertising or tracking cookies. See exactly what this site stores in your browser, what analytics measures, and what Stripe and Google use.",
+      "index": true,
+      "canonical": "/cookies/",
+      "navLabel": "Cookies — Job Application Tracker",
+      "routeArchetype": "legal",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/cookies/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "cf6b557bfde8bd0984ca40189a32ec8b2098c3649e6c62b1454863ce693dcff9",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:5446f83518ca3368e430dbae4e7495d186edda79a955880b9b8cbae532337833",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-22"
+    },
+    {
+      "path": "/refund/",
+      "contentKey": "refund",
+      "title": "Refund Policy — Job Application Tracker",
+      "description": "How refunds work for Job Application Tracker's Pro plan: when to ask, what happens to your resume comparisons after cancelling, and how to reach us.",
+      "index": true,
+      "canonical": "/refund/",
+      "navLabel": "Refund Policy — Job Application Tracker",
+      "routeArchetype": "legal",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/refund/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "cf6b557bfde8bd0984ca40189a32ec8b2098c3649e6c62b1454863ce693dcff9",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:372472de44da6aa853cb1c9d6438244110b833e9e15fa5e09196d5597d0222e7",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-22"
+    }
+  ],
+  "nav": [
+    {
+      "label": "Home",
+      "href": "/"
+    },
+    {
+      "label": "Pricing",
+      "href": "/pricing/"
+    }
+  ],
+  "navGroups": [],
+  "navMore": [],
+  "design": {
+    "background": "#10382b",
+    "surface": "#ffffff",
+    "text": "#1c2a24",
+    "accent": "#e4a33c",
+    "font": "system-ui, sans-serif"
+  },
+  "visual": {
+    "layoutArchetype": "",
+    "navigationModel": "",
+    "heroComposition": "",
+    "radiusFamily": "",
+    "buttonGeometry": "",
+    "surfaceTreatment": "",
+    "backgroundTexture": "",
+    "dataDisplay": "",
+    "iconLanguage": "",
+    "sectionSequence": [
+      "today",
+      "record",
+      "move",
+      "board",
+      "drafts",
+      "about",
+      "start"
+    ],
+    "density": "comfortable",
+    "motion": "subtle",
+    "motionMotifs": [
+      "",
+      "",
+      ""
+    ],
+    "typeScale": 1.45,
+    "headingWeight": 600,
+    "headingCase": "none",
+    "contentMeasure": 66,
+    "maxWidth": 1120,
+    "colors": {
+      "background": "#10382b",
+      "surface": "#ffffff",
+      "text": "#1c2a24",
+      "accent": "#e4a33c",
+      "secondary": "#5a6b63",
+      "gradient": {
+        "angle": 180,
+        "from": "#29452d",
+        "to": "#505830"
+      },
+      "font": "'IBM Plex Sans', system-ui, 'Segoe UI', Helvetica, Arial, sans-serif",
+      "headingFont": "'Fraunces', Georgia, 'Times New Roman', serif"
+    },
+    "variantDefaults": {
+      "hero": "",
+      "tool": "",
+      "cards": "",
+      "faq": "",
+      "table": "",
+      "actions": ""
+    },
+    "aestheticDirection": "stage tabs on a filing desk",
+    "customDialect": {
+      "space": {
+        "related": 1,
+        "group": 1.1,
+        "section": 1.2
+      },
+      "headingTracking": "-0.01em",
+      "displayFloorBoost": 1,
+      "textureOpacity": 0,
+      "motion": {
+        "duration": 1,
+        "distance": 1,
+        "ease": "cubic-bezier(0.3,0,0.2,1)"
+      }
+    },
+    "firstScreenBrief": "",
+    "brandVoice": {
+      "headline": "Your search, on one page.",
+      "lede": "No sign-up, nothing uploaded — open the tracker and see who needs follow up today."
+    },
+    "signatureObject": "",
+    "subjectInventory": []
+  },
+  "composition": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "tool",
+          "emphasis": "lead",
+          "capability": "job-application-tracker"
+        },
+        {
+          "type": "stack",
+          "children": [
+            {
+              "type": "hero",
+              "variant": "one compact tool title line over one bounded workbench"
+            },
+            {
+              "type": "divider"
+            }
+          ]
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "routeCompositions": {
+    "/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "tool",
+            "emphasis": "lead",
+            "capability": "job-application-tracker"
+          },
+          {
+            "type": "stack",
+            "children": [
+              {
+                "type": "hero",
+                "variant": "one compact tool title line over one bounded workbench"
+              },
+              {
+                "type": "divider"
+              }
+            ]
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/pricing/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/contact/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/privacy/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/terms/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/cookies/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/refund/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    }
+  },
+  "capabilities": [],
+  "toolSpecs": [
+    {
+      "id": "job-application-tracker",
+      "title": "Job Application Tracker",
+      "jtbd": "Track job applications on your device: company, role, dates, contact, resume version, JD, next action; Today view of who to follow up; click/keyboard stage switch; copy-only drafts; CSV import (mapping, preview, dedupe); cell-safe export.",
+      "inputs": [
+        {
+          "id": "company",
+          "kind": "text",
+          "label": "Company",
+          "required": true
+        },
+        {
+          "id": "role",
+          "kind": "text",
+          "label": "Role",
+          "required": true
+        },
+        {
+          "id": "applied-date",
+          "kind": "text",
+          "label": "Date applied"
+        },
+        {
+          "id": "stage",
+          "kind": "select",
+          "label": "Stage",
+          "required": true,
+          "options": [
+            {
+              "value": "saved",
+              "label": "Saved"
+            },
+            {
+              "value": "applied",
+              "label": "Applied"
+            },
+            {
+              "value": "screen",
+              "label": "Screen"
+            },
+            {
+              "value": "interview",
+              "label": "Interview"
+            },
+            {
+              "value": "offer",
+              "label": "Offer"
+            },
+            {
+              "value": "rejected",
+              "label": "Rejected"
+            },
+            {
+              "value": "accepted",
+              "label": "Accepted"
+            }
+          ]
+        },
+        {
+          "id": "next-action",
+          "kind": "text",
+          "label": "Next action"
+        },
+        {
+          "id": "due-date",
+          "kind": "text",
+          "label": "Due date"
+        },
+        {
+          "id": "contact",
+          "kind": "text",
+          "label": "Contact"
+        },
+        {
+          "id": "resume-version",
+          "kind": "text",
+          "label": "Resume version"
+        },
+        {
+          "id": "jd-url",
+          "kind": "text",
+          "label": "Job description URL"
+        },
+        {
+          "id": "notes",
+          "kind": "text",
+          "label": "Notes"
+        },
+        {
+          "id": "csv-file",
+          "kind": "file",
+          "label": "CSV file",
+          "required": true,
+          "typical": {
+            "kind": "document",
+            "profile": "a CSV exported from Google Sheets or Excel, 10-50 rows, under 100KB"
+          }
+        }
+      ],
+      "output": {
+        "label": "Today view list",
+        "description": "Applications due today or overdue, open stages only, each with next action and resume version label; board and table views of all records; CSV import preview with duplicate flags; cell-safe CSV export"
+      },
+      "acceptance": [
+        {
+          "id": "save-application",
+          "given": {
+            "company": "Acme",
+            "role": "Designer",
+            "stage": "applied",
+            "due-date": "2026-12-25"
+          },
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "Acme"
+            },
+            {
+              "kind": "contains",
+              "value": "Designer"
+            },
+            {
+              "kind": "non-empty"
+            }
+          ]
+        },
+        {
+          "id": "today-view-filter",
+          "given": {
+            "company": "Acme",
+            "role": "Designer",
+            "stage": "applied",
+            "due-date": "2026-12-22"
+          },
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "Acme"
+            },
+            {
+              "kind": "non-empty"
+            }
+          ]
+        },
+        {
+          "id": "stage-switch-keyboard",
+          "given": {
+            "company": "Acme",
+            "role": "Designer",
+            "stage": "applied",
+            "due-date": "2026-12-22"
+          },
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "Interview"
+            }
+          ],
+          "actions": [
+            {
+              "do": "click",
+              "target": "[data-stage-switch]"
+            },
+            {
+              "do": "select",
+              "target": "[data-stage-switch]",
+              "value": "interview"
+            }
+          ]
+        },
+        {
+          "id": "export-cell-safe",
+          "given": {
+            "company": "Acme",
+            "role": "Designer",
+            "stage": "applied",
+            "due-date": "2026-12-22",
+            "notes": "Follow up with recruiter, \"urgent\"\nnext line"
+          },
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "Acme"
+            },
+            {
+              "kind": "non-empty"
+            }
+          ]
+        }
+      ],
+      "execution": "client",
+      "privacy": "in-browser",
+      "privacyNote": "All application data stays in browser local storage; nothing is uploaded to a server, and private inputs never go into analytics."
+    }
+  ],
+  "runtimeRequirements": {
+    "requiresCapability": true,
+    "requiredCapabilityOperations": [],
+    "toolPromises": [
+      "Track job applications on your device: company, role, dates, contact, resume version, JD, next action; Today view of who to follow up; click/keyboard stage switch; copy-only drafts; CSV import (mapping, preview, dedupe); cell-safe export."
+    ],
+    "requiresAuth": true,
+    "requiresBilling": false
+  },
+  "publicSalesAllowed": false,
+  "freeFirstLaunch": {
+    "reason": "no_domain",
+    "deferred": [
+      "own_domain",
+      "google_sign_in"
+    ]
+  },
+  "runtimePrivacy": {
+    "analytics": "aggregate",
+    "requiresConsent": false
+  },
+  "demandSelectionHash": "fe8672e36da892da30b896e6838512ad732f89d31a0be79461c6e740cbb772de",
+  "assetPlan": [
+    {
+      "path": "/images/entities/applications-you-can-track.svg",
+      "subject": "Applications you can track",
+      "purpose": "",
+      "alt": "Applications you can track",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "Applications you can track",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/today-view-board-and-table-views-filters.svg",
+      "subject": "Today view, board and table views, filters",
+      "purpose": "",
+      "alt": "Today view, board and table views, filters",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "Today view, board and table views, filters",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/csv-import-with-column-mapping-and-duplicates-cell-safe-export.svg",
+      "subject": "CSV import with column mapping and duplicates, cell-safe export",
+      "purpose": "",
+      "alt": "CSV import with column mapping and duplicates, cell-safe export",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "CSV import with column mapping and duplicates, cell-safe export",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/follow-up-and-thank-you-email-drafts-copy-only.svg",
+      "subject": "Follow-up and thank-you email drafts (copy only)",
+      "purpose": "",
+      "alt": "Follow-up and thank-you email drafts (copy only)",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "Follow-up and thank-you email drafts (copy only)",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/resume-keyword-comparisons-per-month.svg",
+      "subject": "Resume keyword comparisons per month",
+      "purpose": "",
+      "alt": "Resume keyword comparisons per month",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "Resume keyword comparisons per month",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/comparison-history.svg",
+      "subject": "Comparison history",
+      "purpose": "",
+      "alt": "Comparison history",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "Comparison history",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/ats-score.svg",
+      "subject": "ATS score",
+      "purpose": "",
+      "alt": "ATS score",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "ATS score",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/where-your-data-lives.svg",
+      "subject": "Where your data lives",
+      "purpose": "",
+      "alt": "Where your data lives",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "Where your data lives",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/price.svg",
+      "subject": "Price",
+      "purpose": "",
+      "alt": "Price",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "Price",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/privacy-app-data.svg",
+      "subject": "Applications, notes, resume labels, drafts",
+      "purpose": "",
+      "alt": "Applications, notes, resume labels, drafts",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "privacy-app-data",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/privacy-analytics.svg",
+      "subject": "Aggregate page visits",
+      "purpose": "",
+      "alt": "Aggregate page visits",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "privacy-analytics",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/privacy-contact.svg",
+      "subject": "Contact form messages",
+      "purpose": "",
+      "alt": "Contact form messages",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "privacy-contact",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/privacy-payment.svg",
+      "subject": "Payment details",
+      "purpose": "",
+      "alt": "Payment details",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "privacy-payment",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/terms-pro-price.svg",
+      "subject": "Price",
+      "purpose": "",
+      "alt": "Price",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "terms-pro-price",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/terms-pro-usage.svg",
+      "subject": "Resume comparisons",
+      "purpose": "",
+      "alt": "Resume comparisons",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "terms-pro-usage",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/terms-pro-cancel.svg",
+      "subject": "Cancellation",
+      "purpose": "",
+      "alt": "Cancellation",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "terms-pro-cancel",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/terms-pro-refund.svg",
+      "subject": "Refunds",
+      "purpose": "",
+      "alt": "Refunds",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "terms-pro-refund",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/cookies-local-storage.svg",
+      "subject": "Your applications and drafts",
+      "purpose": "",
+      "alt": "Your applications and drafts",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "cookies-local-storage",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/cookies-analytics.svg",
+      "subject": "Aggregate page analytics",
+      "purpose": "",
+      "alt": "Aggregate page analytics",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "cookies-analytics",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/cookies-stripe.svg",
+      "subject": "Stripe checkout",
+      "purpose": "",
+      "alt": "Stripe checkout",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "cookies-stripe",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/cookies-google.svg",
+      "subject": "Google sign-in",
+      "purpose": "",
+      "alt": "Google sign-in",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "cookies-google",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    }
+  ],
+  "recipeCss": null,
+  "qualityContractVersion": "site-factory-v2.1@2.1.0",
+  "runtimeCapabilityTruth": {
+    "executableCapabilityIds": [
+      "job-application-tracker"
+    ],
+    "authE2E": false,
+    "billingE2E": false,
+    "backendMode": "WORKER_REQUIRED"
+  },
+  "fontLinks": [
+    "https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;700&display=swap",
+    "https://fonts.googleapis.com/css2?family=Fraunces:wght@400;700&display=swap"
+  ],
+  "ogImage": null,
+  "brandLogo": "/brand/logo.svg",
+  "footerGroups": [
+    {
+      "title": "Product",
+      "links": [
+        {
+          "label": "Home",
+          "href": "/"
+        },
+        {
+          "label": "Pricing",
+          "href": "/pricing/"
+        },
+        {
+          "label": "Contact",
+          "href": "/contact/"
+        }
+      ]
+    },
+    {
+      "title": "Legal",
+      "links": [
+        {
+          "label": "Privacy Policy",
+          "href": "/privacy/"
+        },
+        {
+          "label": "Terms of Service",
+          "href": "/terms/"
+        },
+        {
+          "label": "Cookies",
+          "href": "/cookies/"
+        },
+        {
+          "label": "Refund Policy",
+          "href": "/refund/"
+        }
+      ]
+    }
+  ],
+  "footerNote": "This is an independent site run by its owner. It is not affiliated with Teal, Huntr, Simplify or any other job search tool. Estimates and comparisons are for information only and are not career, legal or financial advice.",
+  "analyticsTags": {
+    "ga4": "G-LDYMQ0BRSD",
+    "clarity": "zx22smfqmc",
+    "gtm": "GTM-TM8H5549",
+    "plausible": {
+      "src": "https://plausible.shipsolo.io/js/script.js",
+      "domain": "job-application-tracker.net"
+    }
+  }
+}

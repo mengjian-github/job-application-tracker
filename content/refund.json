@@ -1,0 +1,108 @@
+{
+  "title": "Refund Policy — Job Application Tracker",
+  "description": "How refunds work for Job Application Tracker's Pro plan: when to ask, what happens to your resume comparisons after cancelling, and how to reach us.",
+  "h1": "Refund Policy",
+  "heroText": "If Pro did not do what you paid for, write to us within 14 days of the charge and we will refund it. Here is exactly how refunds, cancellations and renewals work.",
+  "ctas": [
+    {
+      "label": "Back to the tracker",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "Contact us about a charge",
+      "href": "/contact/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "when",
+      "title": "When we refund",
+      "body": "Refunds are decided per charge, on the facts you send us. Most requests are settled within a few business days of your message.",
+      "items": [
+        {
+          "title": "Charged in error",
+          "body": "A duplicate charge, a charge after a cancellation you made in time, or a plan you never used — refunded in full."
+        },
+        {
+          "title": "Pro did not work for you",
+          "body": "If resume comparisons failed or the plan was clearly not as described on the pricing page, tell us what happened and we will make it right, usually with a full refund."
+        },
+        {
+          "title": "First request within 14 days",
+          "body": "Ask within 14 days of the charge and you are within the window we normally accept."
+        }
+      ]
+    },
+    {
+      "id": "cancelling",
+      "title": "Cancelling instead",
+      "body": "You can cancel any time from your billing settings. Cancellation stops the next renewal; the plan stays active until the end of the period you already paid for, and your resume comparisons keep working until then.",
+      "items": [
+        {
+          "title": "After cancelling",
+          "body": "Your applications never lived anywhere but your browser, so nothing there changes. Only the Pro extras stop."
+        },
+        {
+          "title": "Yearly plans",
+          "body": "A yearly plan cancelled mid-term is not refunded for the unused months unless the charge itself was wrong."
+        }
+      ]
+    },
+    {
+      "id": "how-to",
+      "title": "How to ask",
+      "body": "Send your request through [the contact page](/contact/). Include the email address on your account, the date of the charge, and what went wrong — that is enough for us to find the payment and act.",
+      "steps": [
+        {
+          "title": "Open the contact page",
+          "body": "Choose the billing question reason so your message reaches the right place."
+        },
+        {
+          "title": "Tell us the charge",
+          "body": "Give the email address on your account and the charge date. Never send your card number."
+        },
+        {
+          "title": "Wait for the reply",
+          "body": "We confirm the refund to the same email address; Stripe returns it to your original payment method."
+        }
+      ]
+    },
+    {
+      "id": "scope",
+      "title": "What this policy covers",
+      "body": "This policy covers Pro subscriptions bought on this site. The free tracker takes no payment, so there is nothing to refund there. Chargebacks and disputes raised with your bank first are handled case by case, and we would rather fix it directly when you write in."
+    }
+  ],
+  "faq": [
+    {
+      "question": "How long does a refund take to arrive?",
+      "answer": "Once approved, the refund goes back to your original payment method through Stripe. Card refunds typically appear within five to ten business days, depending on your bank."
+    },
+    {
+      "question": "Do I keep Pro until the end of my period if I cancel?",
+      "answer": "Yes. Cancelling stops future renewals only. Your plan, including the monthly resume comparisons, stays active until the end of the billing period you already paid for."
+    },
+    {
+      "question": "What happens to my comparisons if I downgrade to free?",
+      "answer": "Your applications stay in your browser either way. On the free plan you keep the tracker, the Today view, CSV import and export, and email drafts; the resume comparison history is a Pro feature and stops when Pro ends."
+    },
+    {
+      "question": "Is the free tracker ever charged for?",
+      "answer": "No. The free core of Job Application Tracker has no payment attached. Only the Pro plan bills, at $9 a month or $72 a year, and every charge for it is eligible under this policy."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Refund Policy — Job Application Tracker",
+    "description": "How refunds work for Job Application Tracker's Pro plan: when to ask, what happens to your resume comparisons after cancelling, and how to reach us.",
+    "url": "https://job-application-tracker.net/refund/",
+    "isPartOf": {
+      "@type": "WebSite",
+      "name": "Job Application Tracker",
+      "url": "https://job-application-tracker.net/"
+    }
+  }
+}
