@@ -1,0 +1,248 @@
+{
+  "title": "Job Application Tracker — No Sign-Up, Data Stays on Your Device",
+  "description": "Track every job application free with no sign-up. A Today view of who to follow up, CSV import and export, copy-only email drafts. Your data stays on your device.",
+  "h1": "Job Application Tracker",
+  "heroText": "Keep every application in one place on your own device — no account, nothing uploaded. The Today view shows who needs follow up today and the next action for each, the moment the page opens. Start blank or load a clearly marked sample set you can reset; the core tracker is free, and Pro adds local resume keyword comparisons ([see pricing](/pricing/)).",
+  "ctas": [
+    {
+      "label": "Start tracking applications",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "today",
+      "title": "Today's follow-ups, one screen",
+      "body": "Open the tracker and Today answers one question: who needs follow up today, and what comes next for each. Applications due today or overdue sort to the top, and closed jobs never count as overdue.",
+      "items": [
+        {
+          "title": "Who to chase today",
+          "body": "Every application with a due date of today or earlier that is still open, in one list."
+        },
+        {
+          "title": "Which resume went out",
+          "body": "Each entry keeps the resume version label you sent, so follow-up emails match what the recruiter has."
+        },
+        {
+          "title": "The next action",
+          "body": "Each application carries its next step, so a morning check takes seconds, not a scroll through notes."
+        }
+      ]
+    },
+    {
+      "id": "record",
+      "title": "What each application keeps",
+      "body": "One entry holds everything you would otherwise keep in a notebook or a job search spreadsheet.",
+      "items": [
+        {
+          "title": "Company and role",
+          "body": "Plus the date you applied and any interview dates you have booked."
+        },
+        {
+          "title": "Job description and notes",
+          "body": "Paste the posting once. When a recruiter calls three weeks later, the details are still there."
+        },
+        {
+          "title": "Contact and resume version",
+          "body": "Who you spoke to, and which resume version you sent, labelled per application."
+        },
+        {
+          "title": "Status and next action",
+          "body": "Switch stage with a click or the keyboard — no dragging required."
+        }
+      ]
+    },
+    {
+      "id": "move",
+      "title": "Bring your job search spreadsheet over",
+      "body": "If your search lives in Google Sheets or Excel, export it as CSV and import it here with column mapping and a preview before anything is saved. Duplicate rows are flagged, not silently added.",
+      "items": [
+        {
+          "title": "Import with mapping",
+          "body": "Match your columns to the tracker's fields, check the preview, then confirm. Duplicates are flagged, not silently added."
+        },
+        {
+          "title": "Export csv, safely",
+          "body": "Download everything as a CSV that opens cleanly in any spreadsheet: commas, quotes and newlines inside a cell are escaped, and spreadsheet-dangerous prefixes are handled."
+        },
+        {
+          "title": "Nothing locked in",
+          "body": "Export any time and an explicit clear button wipes local data on purpose — your tracker is never trapped here."
+        }
+      ]
+    },
+    {
+      "id": "board",
+      "title": "See the whole search at a glance",
+      "body": "A board view lays your applications out by stage, and an accessible table view shows the same records as rows. Filter by company, role, stage and due date to cut the noise.",
+      "items": [
+        {
+          "title": "Board view",
+          "body": "Move an application between stages without dragging: pick the new status with a click or the keyboard."
+        },
+        {
+          "title": "Table view",
+          "body": "A plain, screen-reader-friendly table of every application, sorted the way you need it."
+        }
+      ]
+    },
+    {
+      "id": "drafts",
+      "title": "Follow-up and thank-you drafts, ready to copy",
+      "body": "Generate an editable interview thank-you or follow-up email draft from the selected job's details, then copy it into your own inbox. Drafts are copy only — the tool never sends anything on your behalf.",
+      "steps": [
+        {
+          "title": "Pick the application",
+          "body": "Choose the job you want to write about."
+        },
+        {
+          "title": "Get the draft",
+          "body": "A first draft using that job's company, role, contact and dates."
+        },
+        {
+          "title": "Edit and copy",
+          "body": "Adjust the wording, copy it, send it from your own account."
+        }
+      ]
+    },
+    {
+      "id": "about",
+      "title": "About Job Application Tracker",
+      "body": "This is an independent site run by its owner. Your applications are stored on your device, and private inputs never go into analytics. It is not affiliated with the trackers named on this page.",
+      "items": [
+        {
+          "title": "Why the core stays free",
+          "body": "Paid trackers gate the basics: Teal's free plan caps job description keyword matching at the top five [Teal](https://www.tealhq.com/pricing), and Huntr's free plan stops at 100 saved jobs [Huntr](https://www.huntr.co/pricing) (both pricing pages read 2 December 2026). Tracking applications itself costs nothing to run here, so it is free."
+        },
+        {
+          "title": "What it does not do",
+          "body": "No cloud sync, no automatic applications, and no invented ATS score. Details and limits are in the [privacy policy](/privacy/) and [terms](/terms/)."
+        }
+      ]
+    },
+    {
+      "id": "start",
+      "title": "Start your tracker now",
+      "body": "Open Today, add your first application, and never lose the next step again."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Where are my applications stored?",
+      "answer": "On your device, in your browser's local storage. They survive reloads and restarts on the same browser, and nothing is uploaded to a server. The details are in the [privacy policy](/privacy/)."
+    },
+    {
+      "question": "Do I need an account?",
+      "answer": "No. The core tracker runs without sign-in, and it does not use advertising or tracking cookies — only what sign-in and checkout need, explained on the [cookies page](/cookies/)."
+    },
+    {
+      "question": "Can I use it on my phone?",
+      "answer": "Yes. The layout works from a 320px phone screen up to desktop, and every control is reachable by keyboard. If something breaks on your device, describe it through the [contact form](/contact/)."
+    },
+    {
+      "question": "Does the tracker send emails for me?",
+      "answer": "No. Interview thank-you and follow-up drafts are generated from the job's details for you to edit and copy. Sending stays in your own inbox, where it belongs."
+    },
+    {
+      "question": "What happens if I clear my browser data?",
+      "answer": "Locally stored applications are deleted, so export a CSV before clearing or switching browsers. If a result looks wrong after an import, tell us what you imported and what you expected via [contact](/contact/)."
+    },
+    {
+      "question": "What does Pro actually add?",
+      "answer": "A local, on-device comparison of your resume versions against a job description's keywords, with history, at up to 60 comparisons a month. It does not produce an ATS score, because no honest one exists."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "name": "Job Application Tracker",
+        "url": "https://job-application-tracker.net/"
+      },
+      {
+        "@type": "SoftwareApplication",
+        "name": "Job Application Tracker",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "Any modern web browser",
+        "url": "https://job-application-tracker.net/",
+        "offers": [
+          {
+            "@type": "Offer",
+            "name": "Free",
+            "price": "0",
+            "priceCurrency": "USD"
+          },
+          {
+            "@type": "Offer",
+            "name": "Pro",
+            "price": "9",
+            "priceCurrency": "USD",
+            "unitText": "month"
+          },
+          {
+            "@type": "Offer",
+            "name": "Pro annual",
+            "price": "72",
+            "priceCurrency": "USD",
+            "unitText": "year"
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Where are my applications stored?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "On your device, in your browser's local storage. They survive reloads and restarts on the same browser, and nothing is uploaded to a server."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Do I need an account?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. The core tracker runs without sign-in, and it does not use advertising or tracking cookies — only what sign-in and checkout need."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I use it on my phone?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. The layout works from a 320px phone screen up to desktop, and every control is reachable by keyboard."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does the tracker send emails for me?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Interview thank-you and follow-up drafts are generated from the job's details for you to edit and copy. Sending stays in your own inbox."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What happens if I clear my browser data?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Locally stored applications are deleted, so export a CSV before clearing or switching browsers."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What does Pro actually add?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "A local, on-device comparison of your resume versions against a job description's keywords, with history, at up to 60 comparisons a month. It does not produce an ATS score."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

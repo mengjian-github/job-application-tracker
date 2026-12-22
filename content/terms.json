@@ -1,0 +1,189 @@
+{
+  "title": "Terms of Service — Job Application Tracker",
+  "description": "The terms for using Job Application Tracker: what the free tool grants, what Pro adds, how payments and cancellations work, and the limits that apply.",
+  "h1": "Terms of Service",
+  "heroText": "These terms cover your use of Job Application Tracker, from the free tracker on your device to the optional Pro plan. Using the site means accepting them.",
+  "ctas": [
+    {
+      "label": "Back to the tracker",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "using-the-site",
+      "title": "Using the site",
+      "body": "You may use Job Application Tracker for your own job search, free or paid. You are responsible for what you enter and for keeping a copy of your data — the tracker stores it on your device, so clearing your browser can remove it.",
+      "items": [
+        {
+          "title": "Your data",
+          "body": "Applications and notes live in your browser. Export a CSV before you clear browser data or switch devices."
+        },
+        {
+          "title": "Your conduct",
+          "body": "Do not attempt to disrupt the site, scrape it at volume, or use it for anything unlawful."
+        },
+        {
+          "title": "No employment promise",
+          "body": "The tracker organises your search. It does not submit applications, contact employers, or guarantee interviews or offers."
+        }
+      ]
+    },
+    {
+      "id": "accounts-and-sign-in",
+      "title": "Accounts and sign-in",
+      "body": "The free tracker needs no account. Sign-in exists only for Pro, so your plan follows you across browsers. Google sign-in shares your name and email address with us to map your account; Google handles your data under [its own policy](https://policies.google.com/privacy).",
+      "items": [
+        {
+          "title": "One account, one plan",
+          "body": "Your entitlements are stored against your sign-in identity, not on your device."
+        },
+        {
+          "title": "Ending your account",
+          "body": "Write through [the contact page](/contact/) and we will remove your account mapping."
+        }
+      ]
+    },
+    {
+      "id": "pro-plan",
+      "title": "The Pro plan",
+      "body": "Pro is $9 a month or $72 a year. It adds 60 resume-to-job-description keyword gap comparisons each month, with history kept for past comparisons.",
+      "table": {
+        "caption": "Pro plan terms",
+        "columns": [
+          "Item",
+          "Term"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Price",
+              "$9 a month, billed monthly; $72 a year, billed yearly"
+            ],
+            "status": "working",
+            "recordKey": "terms-pro-price",
+            "evidenceRefs": [
+              "ev_256"
+            ],
+            "observedAt": "2026-12-22",
+            "sourceUrl": "https://www.stripe.com/legal/privacy"
+          },
+          {
+            "cells": [
+              "Resume comparisons",
+              "60 per month, resetting with each billing cycle"
+            ],
+            "status": "working",
+            "recordKey": "terms-pro-usage",
+            "evidenceRefs": [
+              "ev_256"
+            ],
+            "observedAt": "2026-12-22",
+            "sourceUrl": "https://www.stripe.com/legal/privacy"
+          },
+          {
+            "cells": [
+              "Cancellation",
+              "Cancel any time from your billing settings; access runs to the end of the paid period"
+            ],
+            "status": "working",
+            "recordKey": "terms-pro-cancel",
+            "evidenceRefs": [
+              "ev_256"
+            ],
+            "observedAt": "2026-12-22",
+            "sourceUrl": "https://www.stripe.com/legal/privacy"
+          },
+          {
+            "cells": [
+              "Refunds",
+              "Handled per the refund policy — see the refund page"
+            ],
+            "status": "working",
+            "recordKey": "terms-pro-refund",
+            "evidenceRefs": [
+              "ev_256"
+            ],
+            "observedAt": "2026-12-22",
+            "sourceUrl": "https://job-application-tracker.net/refund/"
+          }
+        ],
+        "lastCheckedAt": "2026-12-22"
+      }
+    },
+    {
+      "id": "payments",
+      "title": "Payments and renewals",
+      "body": "Payments are processed by Stripe. Unless you cancel, a monthly plan renews each month and a yearly plan renews each year at the price shown on the pricing page. We never see your card number.",
+      "items": [
+        {
+          "title": "Renewal",
+          "body": "Charges happen automatically on the renewal date until you cancel."
+        },
+        {
+          "title": "Changing plans",
+          "body": "Upgrades and downgrades apply from your next billing cycle unless stated at checkout."
+        }
+      ]
+    },
+    {
+      "id": "ownership",
+      "title": "Ownership and liability",
+      "body": "Job Application Tracker is an independent site run by its owner. It is not affiliated with, endorsed by, or sponsored by any employer, job board, or company you may track in it. Names of companies and products you enter belong to you and to their owners; you use them for your own records.",
+      "items": [
+        {
+          "title": "As provided",
+          "body": "The site is offered as is, without warranty that it will be uninterrupted or error-free."
+        },
+        {
+          "title": "Limit of liability",
+          "body": "To the extent the law allows, the site's total liability for claims about the service is limited to what you paid for it in the past twelve months."
+        },
+        {
+          "title": "Changes",
+          "body": "We may update these terms; material changes will be dated here. Continued use after a change means you accept it."
+        }
+      ]
+    },
+    {
+      "id": "contact",
+      "title": "Questions",
+      "body": "Anything in these terms you want clarified, write through [the contact page](/contact/). For how we handle data, read the [privacy policy](/privacy/)."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Do I need an account to use the tracker?",
+      "answer": "No. The free core — adding applications, the Today view, board and table, CSV import and export, and email drafts — runs without sign-in. An account is only needed if you buy Pro, so your plan can follow you between browsers."
+    },
+    {
+      "question": "What exactly does Pro add?",
+      "answer": "Pro is $9 a month or $72 a year and includes 60 resume-to-job-description keyword gap comparisons each month, with the history of past comparisons kept. The free tracker keeps every other feature."
+    },
+    {
+      "question": "Can I cancel, and what happens then?",
+      "answer": "Cancel any time from your billing settings. Pro stays active until the end of the period you already paid for, then renews no further. Your applications remain in your browser either way."
+    },
+    {
+      "question": "Who owns the applications I enter?",
+      "answer": "You do. The site is an independent tool run by its owner and claims no rights over your companies, roles, notes, or resume versions. You are responsible for how you use your own records."
+    },
+    {
+      "question": "Is this site affiliated with the companies I track?",
+      "answer": "No. Job Application Tracker is independent and not affiliated with, endorsed by, or sponsored by any employer or job board you record in it. Company names appear only in your own entries."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Terms of Service — Job Application Tracker",
+    "description": "The terms for using Job Application Tracker: what the free tool grants, what Pro adds, how payments and cancellations work, and the limits that apply.",
+    "url": "https://job-application-tracker.net/terms/",
+    "isPartOf": {
+      "@type": "WebSite",
+      "name": "Job Application Tracker",
+      "url": "https://job-application-tracker.net/"
+    }
+  }
+}
