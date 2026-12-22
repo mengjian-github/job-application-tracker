@@ -1,0 +1,16 @@
+{
+  "name": "Job Application Tracker",
+  "short_name": "Job Application Tracker",
+  "description": "Track job applications without signing up. See today's follow-ups, switch stages, draft follow-up emails and import your spreadsheet by CSV. Data stays on your device.",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#10382b",
+  "theme_color": "#10382b",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "type": "image/svg+xml",
+      "sizes": "any"
+    }
+  ]
+}

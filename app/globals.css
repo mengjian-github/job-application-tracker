@@ -1,0 +1,252 @@
+@import "tailwindcss";
+@import "./frame-theme.css";
+@import "../components/site/chrome.css";
+
+/* This site's stylesheet. Geometry is the platform's (app/frame.css); the look
+   is the site's: deep-green ink ground, warm paper surfaces, amber as the
+   only filled action colour. Tokens are set in components/native/recipe-styles.ts
+   and loaded by components/Layout.tsx. */
+@theme inline {
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-surface-alt: var(--surface-alt);
+  --color-foreground: var(--text);
+  --color-muted: var(--text-muted);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-on-accent: var(--on-accent);
+  --color-secondary: var(--secondary);
+  --color-secondary-ink: var(--secondary-ink);
+  --color-ok: var(--ok);
+  --color-warn: var(--warn);
+  --color-bad: var(--bad);
+
+  --radius-panel: var(--radius);
+  --radius-control: var(--radius-control);
+}
+
+/* ---------------------------------------------------------------- base ---- */
+body {
+  background: var(--background);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: var(--text-body, 17px);
+  line-height: 1.6;
+}
+
+main {
+  display: block;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-heading);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+a {
+  color: inherit;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+a:hover {
+  text-decoration-color: var(--accent);
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* ------------------------------------------------------------ sections ---- */
+.jt-section {
+  padding-block: clamp(2.75rem, 6vw, 5rem);
+}
+
+.jt-section-alt {
+  background: var(--surface-alt);
+}
+
+.jt-section-title {
+  font-size: var(--text-h2, clamp(1.45rem, 2.4vw, 1.9rem));
+  line-height: 1.2;
+  margin: 0 0 0.5em;
+  text-wrap: balance;
+}
+
+.jt-section-lede {
+  color: var(--secondary);
+  max-width: 62ch;
+  margin: 0;
+}
+
+.jt-eyebrow {
+  font-family: var(--font-body);
+  font-size: var(--text-small, 14px);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--secondary);
+  margin: 0 0 0.6em;
+}
+
+/* -------------------------------------------------------------- prose ----- */
+.jt-prose {
+  max-width: 68ch;
+  color: var(--text);
+}
+
+.jt-prose + .jt-prose {
+  margin-top: 1em;
+}
+
+.jt-prose strong {
+  font-weight: 600;
+  color: var(--text);
+}
+
+/* Lists inside sections */
+.jt-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 0.65em;
+  max-width: 68ch;
+}
+
+.jt-list li {
+  position: relative;
+  padding-left: 1.4em;
+}
+
+.jt-list li::before {
+  content: "";
+  position: absolute;
+  left: 0.25em;
+  top: 0.55em;
+  width: 0.42em;
+  height: 0.42em;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+/* ---------------------------------------------------------- first screen -- */
+.jt-tool-hero {
+  padding-top: clamp(1.25rem, 3vw, 2.25rem);
+  padding-bottom: clamp(2.5rem, 5vw, 4rem);
+}
+
+.jt-tool-title {
+  font-size: clamp(1.75rem, 3.4vw, 2.65rem);
+  line-height: 1.08;
+  text-wrap: balance;
+  margin: 0 0 0.35em;
+}
+
+.jt-tool-lede {
+  color: var(--secondary);
+  max-width: 56ch;
+  margin: 0 0 1.25em;
+  font-size: var(--text-body);
+}
+
+/* --------------------------------------------------------------- tables --- */
+.jt-table-wrap {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-control);
+  background: var(--surface);
+  max-width: 100%;
+}
+
+table.jt-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--text-small, 14.5px);
+  line-height: 1.45;
+}
+
+table.jt-table caption {
+  text-align: left;
+  padding: 0.85rem 1rem 0;
+  font-size: var(--text-small);
+  color: var(--secondary);
+}
+
+table.jt-table th,
+table.jt-table td {
+  text-align: left;
+  padding: 0.7rem 1rem;
+  border-top: 1px solid var(--line);
+  vertical-align: top;
+}
+
+table.jt-table thead th {
+  border-top: none;
+  background: var(--surface-alt);
+  font-weight: 600;
+  color: var(--text);
+}
+
+table.jt-table tbody tr:first-child td {
+  border-top: 1px solid var(--line);
+}
+
+table.jt-table td.is-num {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* ------------------------------------------------------------- closing ---- */
+.jt-closing {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1.5rem 1.75rem;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+.jt-closing p {
+  margin: 0;
+  flex: 1 1 20rem;
+}
+
+/* --------------------------------------------------------------- phone ---- */
+@media (max-width: 42rem) {
+  .jt-section {
+    padding-block: 2.25rem;
+  }
+
+  .jt-tool-hero {
+    padding-top: 1rem;
+    padding-bottom: 2.5rem;
+  }
+
+  .jt-closing {
+    padding: 1.25rem 1.15rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

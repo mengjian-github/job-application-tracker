@@ -1,0 +1,26 @@
+{
+  "available": [
+    "/images/entities/applications-you-can-track.svg",
+    "/images/entities/today-view-board-and-table-views-filters.svg",
+    "/images/entities/csv-import-with-column-mapping-and-duplicates-cell-safe-export.svg",
+    "/images/entities/follow-up-and-thank-you-email-drafts-copy-only.svg",
+    "/images/entities/resume-keyword-comparisons-per-month.svg",
+    "/images/entities/comparison-history.svg",
+    "/images/entities/ats-score.svg",
+    "/images/entities/where-your-data-lives.svg",
+    "/images/entities/price.svg",
+    "/images/entities/privacy-app-data.svg",
+    "/images/entities/privacy-analytics.svg",
+    "/images/entities/privacy-contact.svg",
+    "/images/entities/privacy-payment.svg",
+    "/images/entities/terms-pro-price.svg",
+    "/images/entities/terms-pro-usage.svg",
+    "/images/entities/terms-pro-cancel.svg",
+    "/images/entities/terms-pro-refund.svg",
+    "/images/entities/cookies-local-storage.svg",
+    "/images/entities/cookies-analytics.svg",
+    "/images/entities/cookies-stripe.svg",
+    "/images/entities/cookies-google.svg"
+  ],
+  "missing": []
+}

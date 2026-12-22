@@ -1,0 +1,156 @@
+{
+  "title": "Cookies — Job Application Tracker",
+  "description": "Job Application Tracker sets no advertising or tracking cookies. See exactly what this site stores in your browser, what analytics measures, and what Stripe and Google use.",
+  "h1": "Cookies",
+  "heroText": "This site sets no advertising or tracking cookies. The job search data you enter lives in your browser's local storage, and the analytics run without cookies or device identifiers at all.",
+  "ctas": [
+    {
+      "label": "Back to the tracker",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-we-set",
+      "title": "What this site sets",
+      "body": "No cookie carries your identity or follows you across sites. The list below is everything this site and the services it uses place on your device.",
+      "table": {
+        "caption": "Storage on your device",
+        "columns": [
+          "What",
+          "Purpose",
+          "Duration"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Your applications and drafts",
+              "Local storage on your device: applications, resume labels, notes and generated email drafts persist across reloads",
+              "Until you clear it, or clear it yourself"
+            ],
+            "status": "working",
+            "recordKey": "cookies-local-storage",
+            "evidenceRefs": [
+              "ev_269"
+            ],
+            "observedAt": "2026-12-22",
+            "sourceUrl": "https://developer.mozilla.org/en-US/docs/Web/API/Web_Storage_API"
+          },
+          {
+            "cells": [
+              "Aggregate page analytics",
+              "Counts page visits in totals with no cookie and no device identifier, so nothing is stored on your device for this",
+              "No cookie set"
+            ],
+            "status": "working",
+            "recordKey": "cookies-analytics",
+            "evidenceRefs": [
+              "ev_276",
+              "ev_282"
+            ],
+            "observedAt": "2026-12-22",
+            "sourceUrl": "https://www.cloudflare.com/en-au/web-analytics"
+          },
+          {
+            "cells": [
+              "Stripe checkout",
+              "Set only while you are paying for Pro, to carry the checkout session",
+              "Session and checkout cookies under [Stripe's cookie policy](https://www.stripe.com/legal/cookies-policy)"
+            ],
+            "status": "working",
+            "recordKey": "cookies-stripe",
+            "evidenceRefs": [
+              "ev_256"
+            ],
+            "observedAt": "2026-12-22",
+            "sourceUrl": "https://www.stripe.com/legal/cookies-policy"
+          },
+          {
+            "cells": [
+              "Google sign-in",
+              "Set only if you choose to sign in with Google, to keep you signed in",
+              "Under [Google's policies](https://policies.google.com/technology/passkeys)"
+            ],
+            "status": "working",
+            "recordKey": "cookies-google",
+            "evidenceRefs": [
+              "ev_294"
+            ],
+            "observedAt": "2026-12-22",
+            "sourceUrl": "https://policies.google.com/technology/passkeys"
+          }
+        ],
+        "lastCheckedAt": "2026-12-22"
+      }
+    },
+    {
+      "id": "why-no-banner",
+      "title": "Why there is no cookie banner",
+      "body": "There is no advertising network and no cross-site tracker here, so there is nothing to consent to before you arrive. Analytics measures page totals without setting a cookie or reading an identifier, which is why no banner interrupts the tool.",
+      "items": [
+        {
+          "title": "Nothing to decline",
+          "body": "With no tracking cookie in place, a consent prompt would ask you to decide on something that does not exist."
+        },
+        {
+          "title": "Your applications are not cookies",
+          "body": "The local storage that holds your applications is your own data file in your browser, not a tracker. Clearing it removes your applications."
+        },
+        {
+          "title": "Export before clearing",
+          "body": "If you remove site data from your browser, download a CSV from the tracker first."
+        }
+      ]
+    },
+    {
+      "id": "third-parties",
+      "title": "Third-party cookies you may meet",
+      "body": "Two situations bring in a service that sets its own storage. Both only happen if you choose them.",
+      "items": [
+        {
+          "title": "Paying for Pro",
+          "body": "Stripe runs the checkout and sets cookies for that session. Its rules are in [Stripe's cookie policy](https://www.stripe.com/legal/cookies-policy)."
+        },
+        {
+          "title": "Signing in",
+          "body": "Google handles the sign-in. What it stores is described in [Google's privacy policy](https://policies.google.com/privacy)."
+        },
+        {
+          "title": "Leaving them alone",
+          "body": "You can clear or block third-party cookies in your browser settings; the free tracker works without signing in or paying."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "Does this site use tracking cookies?",
+      "answer": "No. Job Application Tracker sets no advertising or analytics cookies. Its analytics counts page visits in totals without storing a cookie or an identifier on your device, and nothing follows you to other sites."
+    },
+    {
+      "question": "Where are my applications stored, then?",
+      "answer": "In your browser's local storage on your own device. That is a data file, not a cookie: it keeps your applications across reloads and sends nothing back to us. You remove it by clearing your data in the tracker or your browser."
+    },
+    {
+      "question": "Why don't you show a consent banner?",
+      "answer": "Because there is no tracking cookie to consent to. The only cookies on this site appear if you pay for Pro through Stripe or sign in with Google, and both are optional — the free tracker runs without them."
+    },
+    {
+      "question": "Can I delete everything you store?",
+      "answer": "Yes. Clear your applications from the tracker for your own data, and clear site data in your browser for anything left. If you messaged us through the contact form, ask us to delete that via the contact page."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Cookies — Job Application Tracker",
+    "description": "Job Application Tracker sets no advertising or tracking cookies. See exactly what this site stores in your browser, what analytics measures, and what Stripe and Google use.",
+    "url": "https://job-application-tracker.net/cookies/",
+    "isPartOf": {
+      "@type": "WebSite",
+      "name": "Job Application Tracker",
+      "url": "https://job-application-tracker.net/"
+    }
+  }
+}

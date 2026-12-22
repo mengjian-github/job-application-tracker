@@ -1,0 +1,48 @@
+{
+  "title": "Contact — Job Application Tracker",
+  "description": "Report a wrong result, a missing feature, a Pro billing question or a privacy request. Say what you entered and what you expected, and the owner will take it from there.",
+  "h1": "Contact Job Application Tracker",
+  "heroText": "Write through the message form on this page. It reaches the owner directly, and every message is read.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "what-to-write",
+      "title": "What to write about",
+      "body": "Anything about this site or the tracker. The most useful messages are specific.",
+      "items": [
+        {
+          "title": "A result that looks wrong",
+          "body": "An import that mapped oddly, a date that sorted badly, a draft that missed a detail."
+        },
+        {
+          "title": "A missing feature",
+          "body": "A stage, field or view the tracker lacks for your search."
+        },
+        {
+          "title": "Pro and billing",
+          "body": "A charge question, a cancellation, or a comparison that did not run as described."
+        },
+        {
+          "title": "Privacy and deletion",
+          "body": "A question about what is stored where, or a request about your account or payment records."
+        }
+      ]
+    },
+    {
+      "id": "what-to-include",
+      "title": "What to include",
+      "body": "So a message can be acted on, include what you did and what you expected. For a wrong result: the input or file you used and the result you expected. For billing: the date and amount of the charge. For a device problem: your browser and screen size."
+    },
+    {
+      "id": "limits",
+      "title": "What this site cannot help with",
+      "body": "The tracker records your search; it cannot find you a job. No job placements or referrals, no resume rewriting service, and no contacting employers on your behalf. Questions about a specific company's hiring are best asked of that company."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Contact — Job Application Tracker",
+    "url": "https://job-application-tracker.net/contact/"
+  }
+}

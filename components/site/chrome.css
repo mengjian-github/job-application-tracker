@@ -1,0 +1,386 @@
+/* Site chrome — header, footer, mobile menu, account chip. All values from the
+   site's own tokens (recipe-styles.ts); the platform paints nothing here. */
+
+:root {
+  --jt-header-h: 72px;
+  --jt-header-bg: var(--surface);
+}
+
+/* ---------------------------------------------------------------- header -- */
+.jt-header {
+  position: sticky;
+  top: 0;
+  z-index: 60;
+  background: var(--jt-header-bg);
+}
+
+.jt-header-inner {
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 0 var(--space-5);
+  height: var(--jt-header-h);
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.jt-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  text-decoration: none;
+  color: var(--ink);
+  border-radius: var(--radius-control);
+  padding: 6px 4px;
+}
+
+.jt-brand:hover {
+  color: var(--ink);
+}
+
+.jt-brand-mark {
+  flex: none;
+}
+
+.jt-brand-name {
+  font-family: var(--font-heading);
+  font-size: var(--step-0);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+
+/* nav sits close after the brand, then a spacer, then the action on the far
+   right — the owner's conventional header rule (logo left, links grouped,
+   action right), never evenly spread */
+.jt-nav-spacer {
+  flex: 1 1 auto;
+}
+
+.jt-nav {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.jt-nav-link {
+  position: relative;
+  font-size: var(--step-0);
+  font-weight: 500;
+  color: var(--text);
+  text-decoration: none;
+  white-space: nowrap;
+  padding: 10px 2px;
+  border-radius: var(--radius-control);
+}
+
+.jt-nav-link:hover {
+  color: var(--accent);
+}
+
+.jt-nav-link[aria-current="page"] {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.jt-nav-link[aria-current="page"]::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 4px;
+  height: 3px;
+  border-radius: 2px;
+  background: var(--accent);
+}
+
+.jt-header-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+/* ------------------------------------------------------------ buttons -- */
+.jt-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-1);
+  min-height: 44px;
+  padding: 10px 18px;
+  font-family: var(--font-body);
+  font-size: var(--step-0);
+  font-weight: 600;
+  line-height: 1.2;
+  text-decoration: none;
+  border-radius: var(--radius-control);
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.jt-btn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.jt-btn-primary {
+  background: var(--accent);
+  color: var(--on-accent);
+  border-color: var(--accent);
+}
+
+.jt-btn-primary:hover {
+  background: var(--secondary);
+  border-color: var(--secondary);
+  color: var(--on-accent);
+}
+
+.jt-btn-primary:active {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--surface);
+}
+
+.jt-btn-secondary {
+  background: transparent;
+  color: var(--ink);
+  border-color: var(--line);
+}
+
+.jt-btn-secondary:hover {
+  border-color: var(--secondary);
+  background: var(--surface-alt);
+}
+
+.jt-btn-secondary:active {
+  background: var(--line);
+}
+
+.jt-btn-ghost {
+  background: transparent;
+  color: var(--text);
+  border-color: transparent;
+}
+
+.jt-btn-ghost:hover {
+  color: var(--accent);
+  background: var(--surface-alt);
+}
+
+.jt-btn-small {
+  min-height: 38px;
+  padding: 6px 12px;
+  font-size: var(--step--1);
+}
+
+.jt-btn[aria-disabled="true"] {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.jt-btn[aria-disabled="true"]:hover {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+/* ------------------------------------------------------------ mobile -- */
+.jt-menu-btn {
+  display: none;
+}
+
+.jt-menu-panel {
+  display: none;
+}
+
+.jt-menu-list {
+  list-style: none;
+  margin: 0;
+  padding: var(--space-4) var(--space-5) var(--space-5);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  background: var(--surface);
+  border-top: 1px solid var(--line);
+}
+
+.jt-menu-link {
+  display: flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 8px 10px;
+  margin: 0 -10px;
+  font-size: var(--step-0);
+  font-weight: 500;
+  color: var(--ink);
+  text-decoration: none;
+  border-radius: var(--radius-control);
+}
+
+.jt-menu-link:hover {
+  background: var(--surface-alt);
+  color: var(--ink);
+}
+
+.jt-menu-link[aria-current="page"] {
+  font-weight: 700;
+}
+
+.jt-menu-cta {
+  margin-top: var(--space-3);
+}
+
+.jt-menu-cta .jt-btn {
+  width: 100%;
+}
+
+@media (max-width: 62em) {
+  .jt-menu-btn {
+    display: inline-flex;
+  }
+
+  .jt-header-actions .jt-header-cta {
+    display: none;
+  }
+
+  .jt-header-inner .jt-nav {
+    display: none;
+  }
+
+  .jt-menu-panel[data-open="true"] {
+    display: block;
+  }
+}
+
+/* ------------------------------------------------------------ footer -- */
+.jt-footer {
+  background: var(--surface);
+  color: var(--ink);
+  margin-top: var(--space-8);
+  border-top: 1px solid var(--line);
+}
+
+.jt-footer-inner {
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: var(--space-7) var(--space-5) var(--space-5);
+}
+
+.jt-footer-top {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-6);
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.jt-footer-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  text-decoration: none;
+  color: var(--ink);
+  font-family: var(--font-heading);
+  font-size: var(--step-1);
+  font-weight: 600;
+}
+
+.jt-footer-brand:hover {
+  color: var(--ink);
+}
+
+.jt-footer-note {
+  margin: var(--space-2) 0 0;
+  max-width: 44ch;
+  font-size: var(--step--1);
+  color: var(--text-muted);
+  line-height: 1.6;
+}
+
+.jt-footer-groups {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-7);
+}
+
+.jt-footer-group-title {
+  font-size: var(--step--1);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ink);
+  margin: 0 0 var(--space-2);
+}
+
+.jt-footer-group ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.jt-footer-link {
+  display: inline-block;
+  padding: 5px 0;
+  font-size: var(--step-0);
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.jt-footer-link:hover {
+  color: var(--accent);
+}
+
+.jt-footer-bottom {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  align-items: center;
+  justify-content: space-between;
+  margin-top: var(--space-6);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--line);
+  font-size: var(--step--1);
+  color: var(--text-muted);
+}
+
+.jt-footer-legal {
+  display: flex;
+  gap: var(--space-4);
+  flex-wrap: wrap;
+}
+
+.jt-footer-legal a {
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.jt-footer-legal a:hover {
+  color: var(--accent);
+}
+
+/* ------------------------------------------------------- account chip -- */
+.jt-account {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.jt-account-avatar {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+@media (max-width: 40em) {
+  .jt-header-inner {
+    padding: 0 var(--space-3);
+  }
+
+  .jt-brand-name {
+    font-size: var(--step--1);
+  }
+}

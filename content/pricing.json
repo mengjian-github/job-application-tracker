@@ -1,0 +1,244 @@
+{
+  "title": "Job Application Tracker Pricing — Free and Pro Plans",
+  "description": "Job Application Tracker is free for as many applications as you need. Pro adds local resume keyword comparisons: $9 a month or $72 a year. Cancel anytime.",
+  "h1": "Pricing for the free tracker and Pro",
+  "heroText": "One plan is free and complete for tracking applications. Pro exists for one job: comparing your resume versions against a job description's keywords, locally, with history.",
+  "ctas": [
+    {
+      "label": "Use the free tracker",
+      "href": "/",
+      "primary": false
+    },
+    {
+      "label": "Get Pro",
+      "href": "/pricing/",
+      "primary": true,
+      "action": "checkout",
+      "product": "pro",
+      "provider": "stripe"
+    },
+    {
+      "label": "Get Pro annual",
+      "href": "/pricing/",
+      "primary": false,
+      "action": "checkout",
+      "product": "pro-annual",
+      "provider": "stripe"
+    }
+  ],
+  "sections": [
+    {
+      "id": "plans",
+      "title": "Plans",
+      "body": "Built for people actively applying who want the tracking basics free, and the option to compare resume versions without sending anything anywhere. Payments run through Stripe's hosted checkout.",
+      "items": [
+        {
+          "title": "Free",
+          "body": "$0. Track as many applications as you need on your device: Today view, board and table views, filters, CSV import with mapping and duplicate handling, cell-safe export csv files, and copy-only follow-up and thank-you drafts. No account needed."
+        },
+        {
+          "title": "Pro",
+          "body": "$9 per month. Everything in Free, plus local resume-to-job description keyword comparisons and their history, up to 60 comparisons a month. No waiting, nothing uploaded."
+        },
+        {
+          "title": "Pro annual",
+          "body": "$6 per month, save 33%, billed $72 yearly. Same 60 comparisons a month as monthly Pro, for a year at once."
+        }
+      ]
+    },
+    {
+      "id": "comparison",
+      "title": "What the plans change",
+      "body": "The free plan is complete for tracking; Pro changes only how you compare resumes.",
+      "table": {
+        "caption": "Free compared with Pro",
+        "columns": [
+          "What differs",
+          "Free",
+          "Pro"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Applications you can track",
+              "No stated cap",
+              "No stated cap"
+            ],
+            "status": "working"
+          },
+          {
+            "cells": [
+              "Today view, board and table views, filters",
+              "Included",
+              "Included"
+            ],
+            "status": "working"
+          },
+          {
+            "cells": [
+              "CSV import with column mapping and duplicates, cell-safe export",
+              "Included",
+              "Included"
+            ],
+            "status": "working"
+          },
+          {
+            "cells": [
+              "Follow-up and thank-you email drafts (copy only)",
+              "Included",
+              "Included"
+            ],
+            "status": "working"
+          },
+          {
+            "cells": [
+              "Resume keyword comparisons per month",
+              "Not included",
+              "60"
+            ],
+            "status": "working"
+          },
+          {
+            "cells": [
+              "Comparison history",
+              "Not included",
+              "Included"
+            ],
+            "status": "working"
+          },
+          {
+            "cells": [
+              "ATS score",
+              "None, by design",
+              "None, by design"
+            ],
+            "status": "working"
+          },
+          {
+            "cells": [
+              "Where your data lives",
+              "Your device",
+              "Your device"
+            ],
+            "status": "working"
+          },
+          {
+            "cells": [
+              "Price",
+              "$0",
+              "$9 a month, or $72 a year"
+            ],
+            "status": "working"
+          }
+        ],
+        "lastCheckedAt": "2026-12-22"
+      }
+    },
+    {
+      "id": "faq",
+      "title": "Billing questions",
+      "body": "Straight answers on payment, cancelling and refunds."
+    }
+  ],
+  "faq": [
+    {
+      "question": "What am I charged and when?",
+      "answer": "Pro is $9 a month or $72 a year, charged at checkout through a hosted Stripe checkout. The annual plan renews once a year; the monthly plan renews monthly until you cancel."
+    },
+    {
+      "question": "How do I cancel?",
+      "answer": "Cancel any time. Pro stays active to the end of the period you paid for, then the tracker returns to the free plan. Applications stored on your device are never affected."
+    },
+    {
+      "question": "Can I get a refund?",
+      "answer": "Refund eligibility, process and timing are stated on the [refund page](/refund/). If a payment went wrong, describe it through the [contact form](/contact/) with the date and amount."
+    },
+    {
+      "question": "Does buying Pro upload my resume?",
+      "answer": "No. Pro comparisons run on your device. Your resume text and job description never leave your browser, and nothing about them goes into analytics."
+    },
+    {
+      "question": "Is there a cap on the free plan?",
+      "answer": "No stated cap on tracked applications, imports, exports or drafts, and no account required. Pro is the only paid thing on this site."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "name": "Job Application Tracker Pricing — Free and Pro Plans",
+        "url": "https://job-application-tracker.net/pricing/"
+      },
+      {
+        "@type": "Product",
+        "name": "Job Application Tracker Pro",
+        "brand": {
+          "@type": "Brand",
+          "name": "Job Application Tracker"
+        },
+        "offers": [
+          {
+            "@type": "Offer",
+            "name": "Pro",
+            "price": "9",
+            "priceCurrency": "USD",
+            "unitText": "month"
+          },
+          {
+            "@type": "Offer",
+            "name": "Pro annual",
+            "price": "72",
+            "priceCurrency": "USD",
+            "unitText": "year"
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What am I charged and when?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Pro is $9 a month or $72 a year, charged at checkout through a hosted Stripe checkout."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I cancel?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Cancel any time. Pro stays active to the end of the period you paid for, then the tracker returns to the free plan."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I get a refund?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Refund eligibility, process and timing are stated on the refund page."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does buying Pro upload my resume?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Pro comparisons run on your device. Your resume text and job description never leave your browser."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is there a cap on the free plan?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No stated cap on tracked applications, imports, exports or drafts, and no account required."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}
