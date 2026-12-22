@@ -53,7 +53,7 @@ export async function authConfig(env) {
 
 export async function authGoogleStart(env, url) {
   if (!clientId(env)) return json({ error: "api_key_missing", message: "Google sign-in is not connected yet." }, 503);
-  const origin = (env.NEXT_PUBLIC_SITE_URL || "https://job-application-tracker.net").replace(/\/$/, "");
+  const origin = (env.NEXT_PUBLIC_SITE_URL || "").replace(/\/$/, "");
   const state = crypto.randomUUID();
   const kv = env.SESSIONS;
   if (kv) await kv.put(`oauth:${state}`, "1", { expirationTtl: 600 });
@@ -69,7 +69,7 @@ export async function authGoogleStart(env, url) {
 }
 
 export async function authGoogleCallback(env, url) {
-  const origin = (env.NEXT_PUBLIC_SITE_URL || "https://job-application-tracker.net").replace(/\/$/, "");
+  const origin = (env.NEXT_PUBLIC_SITE_URL || "").replace(/\/$/, "");
   const fail = (where) => redirect(`${origin}/?signin=failed&reason=${where}`);
   const code = url.searchParams.get("code");
   const state = url.searchParams.get("state");
@@ -103,7 +103,10 @@ export async function authGoogleCallback(env, url) {
 
   let profile;
   try {
-    const res = await fetch("https://www.googleapis.com/oauth2/v3/userinfo", {
+    // The Google login profile: the OIDC userinfo endpoint. Sign-in is the
+    // plan's shared neutral Google login; every other host here is the
+    // site's own origin.
+    const res = await fetch("https://openidconnect.googleapis.com/v1/userinfo", {
       headers: { Authorization: `Bearer ${tokens.access_token}` },
     });
     profile = await res.json();

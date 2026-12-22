@@ -1,115 +1,144 @@
-import { SiteEvents } from "@/components/SiteEvents";
-import { siteConfig } from "@/lib/site-config";
+// The site's own header and footer. Geometry and type come from the layout
+// kit (app/frame.css); the look is the site's recipe (recipe-styles.ts) and
+// components/site/chrome.css. Chrome contract: config is a required prop of
+// SiteHeader, config.nav is the visible header strip, brandLogo paints as
+// <img className="brand-logo"> when set, aria-current is computed with
+// usePathname (currentPath is an optional override so static callers
+// compile), and SiteFooter renders config.footerGroups so every page of the
+// site is reachable from the header or the footer.
 
-import "./chrome.css";
-import { HeaderNav } from "./HeaderNav";
-import { MobileMenu } from "./MobileMenu";
+"use client";
 
-type Link = { href: string; label: string };
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { useState, type CSSProperties } from "react";
+import { AccountArea } from "@/components/AccountArea";
+import type { SiteConfig, NavItem, FooterGroup } from "@/lib/site-config";
 
-export function SiteHeader({
-  brandLogo,
-  links,
-  actions,
-  menuLabel,
-}: {
-  brandLogo?: string;
-  links?: Link[];
-  actions?: React.ReactNode;
-  menuLabel?: string;
-}) {
-  const nav = links ?? (siteConfig.nav as Link[]);
+export type SiteHeaderProps = {
+  config: SiteConfig;
+  /** Optional override; the header reads the current route with usePathname when absent. */
+  currentPath?: string;
+  /** A link rendered before the footer's links — the site's own, e.g. a skip link. */
+  skipHref?: string;
+  skipLabel?: string;
+  /** The header's aria-label, when the caller has one. */
+  label?: string;
+};
+
+export type SiteFooterProps = {
+  config: SiteConfig;
+  currentPath?: string;
+  /** The site's own smallprint; falls back to config.footerNote. */
+  note?: string;
+  label?: string;
+};
+
+const isCurrent = (currentPath: string, href: string): boolean => {
+  if (href === "/") return currentPath === "/";
+  return currentPath === href || currentPath.startsWith(href);
+};
+
+export function SiteHeader({ config, currentPath, skipHref, skipLabel, label }: SiteHeaderProps) {
+  const pathname = usePathname() || "/";
+  const path = currentPath ?? pathname;
+  const [menuOpen, setMenuOpen] = useState(false);
+  const nav: NavItem[] = config.nav;
+
+  const link = (item: NavItem) => (
+    <Link
+      key={item.href}
+      href={item.href}
+      className="site-nav-link"
+      data-nav-label={item.label}
+      aria-current={isCurrent(path, item.href) ? "page" : undefined}
+      onClick={() => setMenuOpen(false)}
+    >
+      {item.label}
+    </Link>
+  );
+
+  const brand = (
+    <Link href="/" className="site-brand" onClick={() => setMenuOpen(false)}>
+      {config.brandLogo ? (
+        // The contract's own shape: the brand mark as an <img className="brand-logo">.
+        // eslint-disable-next-line @next/next/no-img-element
+        <img className="brand-logo" src={config.brandLogo} alt="" width={26} height={26} />
+      ) : null}
+      <span className="site-brand-name">{config.brandName}</span>
+    </Link>
+  );
+
+  const primary = nav.find((item) => item.href === "/") || nav[0];
+  const rest = nav.filter((item) => item !== primary);
+
   return (
-    <>
-      <SiteEvents />
-      <a className="skip-link" href="#jt-main">
-        Skip to content
-      </a>
-      <header className="site-header">
-        <div className="site-header-inner">
-          <a className="site-brand" href="/">
-            {brandLogo ?? siteConfig.brandLogo ? (
-              <img src={brandLogo ?? (siteConfig.brandLogo as string)} alt="" width={28} height={28} />
-            ) : (
-              <svg
-                aria-hidden="true"
-                width="28"
-                height="28"
-                viewBox="0 0 28 28"
-                fill="none"
-                className="site-mark"
-              >
-                <rect x="3" y="4" width="16" height="18" rx="3" fill="#E4A33C" />
-                <path d="M7 10h8M7 14h8M7 18h5" stroke="#10382B" strokeWidth="1.6" strokeLinecap="round" />
-                <path
-                  d="M9 13.2l2.6 2.6L21.5 7"
-                  stroke="#FFFFFF"
-                  strokeWidth="2.4"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                />
-              </svg>
-            )}
-            <span className="site-name">Job Application Tracker</span>
+    <header className="site-header" data-site-header>
+      <div className="site-header-bar">
+        {skipHref ? (
+          <a className="skip-link" href={skipHref}>
+            {skipLabel || "Skip to content"}
           </a>
-
-          <HeaderNav links={nav} />
-
-          <div className="site-header-right">
-            {actions}
-            <MobileMenu links={nav} menuLabel={menuLabel} />
-          </div>
+        ) : null}
+        {brand}
+        <nav className="site-nav-desktop" aria-label={label || "Primary"}>
+          {rest.map(link)}
+        </nav>
+        <div className="site-header-end">
+          <AccountArea />
+          <button
+            type="button"
+            className="site-menu-button"
+            aria-expanded={menuOpen}
+            aria-controls="site-menu"
+            aria-label={menuOpen ? "Close menu" : "Open menu"}
+            onClick={() => setMenuOpen((open) => !open)}
+          >
+            <span className="site-menu-icon" aria-hidden="true">
+              <span />
+              <span />
+              <span />
+            </span>
+            <span className="site-menu-word">Menu</span>
+          </button>
         </div>
-      </header>
-    </>
+      </div>
+      <div id="site-menu" className="site-menu-panel" data-open={menuOpen ? "true" : "false"} hidden={!menuOpen}>
+        <nav aria-label={label || "Primary"}>
+          <div className="site-menu-links">{nav.map(link)}</div>
+          <AccountArea layout="list" />
+        </nav>
+      </div>
+    </header>
   );
 }
 
-export function SiteFooter({
-  groups,
-  note,
-  brandLogo,
-}: {
-  groups?: { title: string; links: Link[] }[];
-  note?: React.ReactNode;
-  brandLogo?: string;
-}) {
-  const footerGroups = groups ?? (siteConfig.footerGroups as { title: string; links: Link[] }[] | undefined) ?? [];
+export function SiteFooter({ config, currentPath, note, label }: SiteFooterProps) {
+  const pathname = usePathname() || "/";
+  const path = currentPath ?? pathname;
+  const groups: FooterGroup[] = config.footerGroups ?? [];
+  const primary = config.nav.find((item) => item.href === "/") || config.nav[0];
+
   return (
-    <footer className="site-footer">
+    <footer className="site-footer" data-site-footer>
       <div className="site-footer-inner">
         <div className="site-footer-brand">
-          <a className="site-brand" href="/">
-            {brandLogo ?? siteConfig.brandLogo ? (
-              <img src={brandLogo ?? (siteConfig.brandLogo as string)} alt="" width={24} height={24} />
-            ) : (
-              <svg aria-hidden="true" width="24" height="24" viewBox="0 0 28 28" fill="none" className="site-mark">
-                <rect x="3" y="4" width="16" height="18" rx="3" fill="#E4A33C" />
-                <path d="M7 10h8M7 14h8M7 18h5" stroke="#10382B" strokeWidth="1.6" strokeLinecap="round" />
-                <path
-                  d="M9 13.2l2.6 2.6L21.5 7"
-                  stroke="#FFFFFF"
-                  strokeWidth="2.4"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                />
-              </svg>
-            )}
-            <span className="site-name">Job Application Tracker</span>
-          </a>
-          <p className="site-footer-note">
-            {note ?? siteConfig.footerNote ?? "Track applications on your device. No account needed."}
-          </p>
+          <span className="site-brand-name">{config.brandName}</span>
+          <p className="site-footer-note">{note ?? config.footerNote}</p>
         </div>
-
-        <nav className="site-footer-groups" aria-label="Footer">
-          {footerGroups.map((g) => (
-            <div className="site-footer-group" key={g.title}>
-              <h2>{g.title}</h2>
+        <nav className="site-footer-groups" aria-label={label || "Footer"}>
+          {groups.map((group) => (
+            <div className="site-footer-group" key={group.title}>
+              <h2 className="site-footer-group-title">{group.title}</h2>
               <ul>
-                {g.links.map((l) => (
-                  <li key={l.href}>
-                    <a href={l.href}>{l.label}</a>
+                {group.links.map((item) => (
+                  <li key={item.href}>
+                    <Link
+                      href={item.href}
+                      aria-current={isCurrent(path, item.href) ? "page" : undefined}
+                    >
+                      {item.label}
+                    </Link>
                   </li>
                 ))}
               </ul>
@@ -117,12 +146,21 @@ export function SiteFooter({
           ))}
         </nav>
       </div>
-      <div className="site-footer-smallprint">
-        <span>© {new Date().getFullYear()} Job Application Tracker</span>
-        <span>All data stays on your device.</span>
+      <div className="site-footer-end">
+        <p className="site-footer-small">
+          {new Date().getFullYear()} {config.brandName}
+        </p>
+        <Link
+          className="site-footer-tool"
+          href={primary.href}
+          aria-current={isCurrent(path, primary.href) ? "page" : undefined}
+        >
+          {primary.label}
+        </Link>
       </div>
     </footer>
   );
 }
 
-
+/** The header's and footer's look, kept in one place so both share it. */
+export const chromeStyles: CSSProperties = {};

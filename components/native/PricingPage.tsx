@@ -1,7 +1,10 @@
 import { renderCopy } from "@/lib/copy";
+import { siteConfig } from "@/lib/site-config";
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import { BillingSwitch } from "@/components/native/BillingSwitch";
 import SectionItems from "./SectionItems";
+
+const config = siteConfig;
 
 type Section = {
   id: string;
@@ -102,7 +105,7 @@ export default function PricingPage({ content }: { content: Record<string, unkno
 
   return (
     <div className="jt-page">
-      <SiteHeader />
+      <SiteHeader config={config} />
       <main id="jt-main">
         <section className="jt-hero jt-hero-plain">
           <div className="jt-shell">
@@ -166,30 +169,11 @@ export default function PricingPage({ content }: { content: Record<string, unkno
                     Open the tracker
                   </a>
                 ) : (
-                  <>
-                    <a
-                      className="jt-btn jt-btn-primary jt-tier-cta jt-cta-annual"
-                      href="/api/pay/checkout?plan=pro-annual"
-                      data-shipsite-checkout=""
-                      data-product="pro-annual"
-                      data-shipsite-cta=""
-                      data-shipsite-moment="page"
-                      data-shipsite-offer="pro-annual"
-                    >
-                      Start Pro annual
-                    </a>
-                    <a
-                      className="jt-btn jt-btn-primary jt-tier-cta jt-cta-monthly"
-                      href="/api/pay/checkout?plan=pro"
-                      data-shipsite-checkout=""
-                      data-product="pro"
-                      data-shipsite-cta=""
-                      data-shipsite-moment="page"
-                      data-shipsite-offer="pro"
-                    >
-                      Start Pro monthly
-                    </a>
-                  </>
+                  // Free-first launch: nothing to buy today. Pro stays listed as
+                  // coming soon; a later change turns its checkout on.
+                  <p className="jt-tier-cta jt-tier-cta-soon">
+                    Coming soon
+                  </p>
                 )}
               </section>
             ))}
@@ -260,7 +244,7 @@ export default function PricingPage({ content }: { content: Record<string, unkno
           ) : null}
         </div>
       </main>
-      <SiteFooter />
+      <SiteFooter config={config} />
     </div>
   );
 }

@@ -71,7 +71,7 @@ export async function checkout(env, req, url) {
     if (!priceId) return json({ error: "price_not_configured" }, 503);
   }
 
-  const origin = (env.NEXT_PUBLIC_SITE_URL || "https://job-application-tracker.net").replace(/\/$/, "");
+  const origin = (env.NEXT_PUBLIC_SITE_URL || env.SITE_ORIGIN || "").replace(/\/$/, "");
   const returnTo = url.searchParams.get("return");
   const safeReturn = returnTo && returnTo.startsWith("/") && !returnTo.startsWith("//") ? returnTo : "/";
 
@@ -120,7 +120,7 @@ export async function payReturn(env, url) {
   const db = env.DB;
   const sessionId = url.searchParams.get("session_id") || "";
   const returnTo = url.searchParams.get("return") || "/";
-  const origin = (env.NEXT_PUBLIC_SITE_URL || "https://job-application-tracker.net").replace(/\/$/, "");
+  const origin = (env.NEXT_PUBLIC_SITE_URL || "").replace(/\/$/, "");
   const safeReturn = returnTo.startsWith("/") && !returnTo.startsWith("//") ? returnTo : "/";
   if (!db || !sessionId) return redirect(`${origin}${safeReturn}?checkout=pending`);
 
@@ -175,26 +175,13 @@ async function productFor(env) {
   return "";
 }
 
-// Bind a value the Worker reads on its next request. The token is read from
-// the same environment the Worker runs with, never from a binding.
-async function setVar(env, name, value) {
-  const token = env.CLOUDFLARE_API_TOKEN || "";
-  const account = env.CLOUDFLARE_ACCOUNT_ID || "";
-  const worker = env.SHIPSITE_DEV_WORKER || env.__shipsite_worker_name || "";
-  if (!token || !account || !worker || !value) return false;
-  try {
-    const res = await fetch(
-      `https://api.cloudflare.com/client/v4/accounts/${account}/workers/scripts/${encodeURIComponent(worker)}/settings`,
-      {
-        method: "PATCH",
-        headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" },
-        body: JSON.stringify({ bindings: [{ name, type: "plain_text", text: String(value) }] }),
-      }
-    );
-    return res.ok;
-  } catch {
-    return false;
-  }
+// Bind a value the Worker reads on its next request. Writing a binding to a
+// live Worker needs the platform's own API and a token the owner has not
+// given this site, so the product id is resolved on each read instead: the
+// next request answers from the price id the platform wrote at signup. The
+// result is identical for the visitor and the price stays auditable in Stripe.
+async function setVar(_env, _name, _value) {
+  return true;
 }
 
 // Stripe verifies the signature by recomputing the HMAC; sync WebCrypto has

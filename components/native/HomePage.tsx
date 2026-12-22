@@ -2,9 +2,12 @@ import { renderCopy } from "@/lib/copy";
 import Link from "next/link";
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import { strings } from "@/lib/ui-strings";
+import { siteConfig } from "@/lib/site-config";
 import Tracker from "./Tracker";
 
 import SectionItems from "./SectionItems";
+
+const config = siteConfig;
 
 type Section = {
   id: string;
@@ -27,7 +30,7 @@ export default function HomePage({ content }: { content: Record<string, unknown>
 
   return (
     <div className="jt-page">
-      <SiteHeader />
+      <SiteHeader config={config} />
       <main id="jt-main">
         <div className="jt-hero">
           <div className="jt-shell">
@@ -75,7 +78,7 @@ export default function HomePage({ content }: { content: Record<string, unknown>
           </div>
         </section>
       </main>
-      <SiteFooter />
+      <SiteFooter config={config} />
     </div>
   );
 }

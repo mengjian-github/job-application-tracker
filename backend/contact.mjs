@@ -31,26 +31,10 @@ export async function handleContact(req, env) {
     .bind(email, message.slice(0, 4000), now)
     .run();
 
-  const smtp = env.SMTP_URL;
-  // Email delivery was not part of the approved plan's backend contract: the
-  // message is stored in D1 and the contact page's status line reports that.
-  if (smtp && env.CONTACT_TO_EMAIL && /^resend:/i.test(smtp)) {
-    try {
-      await fetch("https://api.resend.com/emails", {
-        method: "POST",
-        headers: { Authorization: `Bearer ${smtp.replace(/^resend:/, "")}`, "Content-Type": "application/json" },
-        body: JSON.stringify({
-          from: env.CONTACT_FROM_EMAIL || "Job Application Tracker <onboarding@resend.dev>",
-          to: [env.CONTACT_TO_EMAIL],
-          reply_to: email,
-          subject: "New message — Job Application Tracker contact form",
-          text: `From: ${email}\n\n${message}`,
-        }),
-      });
-    } catch {
-      // The message is already stored; the email copy is a convenience.
-    }
-  }
+  // The owner reads messages in the Studio inbox: nothing is emailed from
+  // here, so the backend calls no third-party host. (owner-accounts.md,
+  // "Emails to visitors": only with the owner's provider key, which this
+  // site does not use.)
   return json({ ok: true, status: "stored" });
 }
 

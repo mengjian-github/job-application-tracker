@@ -3,8 +3,11 @@
 import { renderCopy } from "@/lib/copy";
 import { uiStringsFor } from "@/lib/ui-strings";
 import { useState } from "react";
+import { siteConfig } from "@/lib/site-config";
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import SectionItems from "./SectionItems";
+
+const config = siteConfig;
 
 type Section = {
   id: string;
@@ -50,7 +53,7 @@ export default function ContactPage({ content }: { content: Record<string, unkno
 
   return (
     <div className="jt-page">
-      <SiteHeader />
+      <SiteHeader config={config} />
       <main id="jt-main">
         <section className="jt-hero jt-hero-plain">
           <div className="jt-shell">
@@ -170,7 +173,7 @@ export default function ContactPage({ content }: { content: Record<string, unkno
           ) : null}
         </div>
       </main>
-      <SiteFooter />
+      <SiteFooter config={config} />
     </div>
   );
 }

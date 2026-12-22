@@ -199,10 +199,10 @@ async function retainedStyle(request, response, env, ctx) {
 // The site's own API: contact, analytics events, checkout and account. Every
 // answer is human-readable on failure — a page that points a visitor at a raw
 // JSON error is a defect.
-import { contactMessage } from "./backend/contact.mjs";
+import { handleContact as contactMessage } from "./backend/contact.mjs";
 import { handleEvents } from "./backend/events.mjs";
-import { payStatus, payCheckout, payReturn, payWebhook, payPlan, payPortal } from "./backend/pay.mjs";
-import { accountConfig, accountStart, accountCallback, accountMe, accountLogout } from "./backend/auth.mjs";
+import { payStatus, checkout as payCheckout, payReturn, webhook as payWebhook, payPlan } from "./backend/pay.mjs";
+import { authConfig as accountConfig, authGoogleStart as accountStart, authGoogleCallback as accountCallback, authMe as accountMe, authLogout as accountLogout } from "./backend/auth.mjs";
 
 function json(data, status = 200, headers = {}) {
   return new Response(JSON.stringify(data), {
@@ -220,13 +220,12 @@ async function apiRouter(request, env) {
   if (path === "/api/pay/return" && request.method === "GET") return payReturn(request, env);
   if (path === "/api/pay/webhook" && request.method === "POST") return payWebhook(request, env);
   if (path === "/api/pay/plan" && request.method === "GET") return payPlan(request, env);
-  if (path === "/api/pay/portal" && request.method === "GET") return payPortal(request, env);
   if (path === "/api/pay/status" && request.method === "GET") return payStatus(request, env);
-  if (path === "/api/auth/config" && request.method === "GET") return accountConfig(request, env);
-  if (path === "/api/auth/google/start" && request.method === "GET") return accountStart(request, env);
-  if (path === "/api/auth/google/callback" && request.method === "GET") return accountCallback(request, env);
-  if (path === "/api/auth/me" && request.method === "GET") return accountMe(request, env);
-  if (path === "/api/auth/logout" && request.method === "POST") return accountLogout(request, env);
+  if (path === "/api/auth/config" && request.method === "GET") return accountConfig(env);
+  if (path === "/api/auth/google/start" && request.method === "GET") return accountStart(env, url);
+  if (path === "/api/auth/google/callback" && request.method === "GET") return accountCallback(env, url);
+  if (path === "/api/auth/me" && request.method === "GET") return accountMe(env, request);
+  if (path === "/api/auth/logout" && request.method === "POST") return accountLogout(env, request);
   return json({ error: "not_found", message: "That address does not exist." }, 404);
 }
 

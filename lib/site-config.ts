@@ -82,6 +82,13 @@ export type VisualSystem = {
 
 // The page this project composed. The renderer walks it; nothing here fixes
 // what the tree may contain, so a new kind of page needs no template change.
+
+/** One link in the header strip or a footer group. */
+export type NavItem = { label: string; href: string };
+
+/** One footer column: a title and the links under it. */
+export type FooterGroup = { title: string; links: NavItem[] };
+
 export type LayoutNode = {
   type: string;
   variant?: string;
