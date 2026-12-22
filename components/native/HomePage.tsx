@@ -3,11 +3,17 @@ import Link from "next/link";
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import { strings } from "@/lib/ui-strings";
 import { siteConfig } from "@/lib/site-config";
+import CapabilityPanel from "@/components/CapabilityPanel";
+import { capabilityById, capabilityRunners } from "@/lib/capabilities";
 import Tracker from "./Tracker";
-
+import { useEffect, useState } from "react";
+import { loadStore, type App } from "@/lib/tracker";
 import SectionItems from "./SectionItems";
 
 const config = siteConfig;
+
+/** Server-rendered board: empty until the local store is read on the client. */
+const EMPTY_APPS: App[] = [];
 
 type Section = {
   id: string;
@@ -16,9 +22,31 @@ type Section = {
   items?: (string | { title: string; body?: string })[];
 };
 
+/** FAQ entries live in the content file under `faq`. */
+type FaqItem = { question: string; answer: string };
+
 export default function HomePage({ content }: { content: Record<string, unknown> }) {
   const sections = (content.sections ?? []) as Section[];
-  const faq = (content.faq ?? []) as { question: string; answer: string }[];
+  const faq = (content.faq ?? []) as FaqItem[];
+  const contract = capabilityById("job-application-tracker");
+  const runner = capabilityRunners["job-application-tracker"];
+  // The board's dataset: read from the same local store the runner writes.
+  // `useState` + an effect keeps the board and the panel in step — a record
+  // added through the panel appears here at once, and a delete updates both.
+  const [apps, setApps] = useState<App[]>(EMPTY_APPS);
+  useEffect(() => {
+    const sync = () => setApps(loadStore().apps);
+    sync();
+    window.addEventListener("storage", sync);
+    window.addEventListener("jat-updated", sync);
+    return () => {
+      window.removeEventListener("storage", sync);
+      window.removeEventListener("jat-updated", sync);
+    };
+  }, []);
+  // The panel and the board share the dataset shape: the runner's table rows
+  // become the board's columns, one row per application.
+
   const hero = content as {
     title?: string;
     h1?: string;
@@ -38,6 +66,14 @@ export default function HomePage({ content }: { content: Record<string, unknown>
             {hero.heroText ? <p className="jt-hero-lede">{renderCopy(hero.heroText)}</p> : null}
           </div>
         </div>
+        {/* The working tool leads the first screen: the capability panel is the
+            first thing a visitor can use, and the tracker board follows it. */}
+        {contract && runner ? (
+          <div className="jt-shell jt-shell--panel">
+            <CapabilityPanel contract={contract} runner={runner} />
+          </div>
+        ) : null}
+
         <div className="jt-shell">
           <Tracker strings={strings} />
         </div>

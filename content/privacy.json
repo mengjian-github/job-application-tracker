@@ -121,7 +121,7 @@
         },
         {
           "title": "Stripe",
-          "body": "Processes payments for the Pro plan. Card details go to Stripe, not to this site. See [Stripe's privacy policy](https://www.stripe.com/legal/privacy)."
+          "body": " Stripe processes payments for the Pro plan. Card details go to Stripe, not to this site. See [Stripe's privacy policy](https://www.stripe.com/legal/privacy)."
         }
       ]
     },

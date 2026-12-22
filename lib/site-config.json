@@ -653,13 +653,6 @@
     "requiresBilling": false
   },
   "publicSalesAllowed": false,
-  "freeFirstLaunch": {
-    "reason": "no_domain",
-    "deferred": [
-      "own_domain",
-      "google_sign_in"
-    ]
-  },
   "runtimePrivacy": {
     "analytics": "aggregate",
     "requiresConsent": false
@@ -1102,6 +1095,13 @@
     }
   ],
   "footerNote": "This is an independent site run by its owner. It is not affiliated with Teal, Huntr, Simplify or any other job search tool. Estimates and comparisons are for information only and are not career, legal or financial advice.",
+  "freeFirstLaunch": {
+    "reason": "no_domain",
+    "deferred": [
+      "own_domain",
+      "google_sign_in"
+    ]
+  },
   "analyticsTags": {
     "ga4": "G-LDYMQ0BRSD",
     "clarity": "zx22smfqmc",
