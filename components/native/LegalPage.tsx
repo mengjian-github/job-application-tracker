@@ -83,10 +83,10 @@ export default function LegalPage({
                             {(row.cells ?? []).map((cell, ci) =>
                               ci === 0 ? (
                                 <th key={ci} scope="row">
-                                  {renderCopy(cell)}
+                                  {cell}
                                 </th>
                               ) : (
-                                <td key={ci}>{renderCopy(cell)}</td>
+                                <td key={ci}>{cell}</td>
                               ),
                             )}
                           </tr>
