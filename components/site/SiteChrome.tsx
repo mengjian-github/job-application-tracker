@@ -12,8 +12,11 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState, type CSSProperties } from "react";
-import { AccountArea } from "@/components/AccountArea";
-import type { SiteConfig, NavItem, FooterGroup } from "@/lib/site-config";
+import type { SiteConfig } from "@/lib/site-config";
+
+// The chrome contract types the nav strip plainly: label and href, nothing invented.
+type NavLink = { label: string; href: string };
+type FooterLinkGroup = { title: string; links: NavLink[] };
 
 export type SiteHeaderProps = {
   config: SiteConfig;
@@ -43,9 +46,9 @@ export function SiteHeader({ config, currentPath, skipHref, skipLabel, label }: 
   const pathname = usePathname() || "/";
   const path = currentPath ?? pathname;
   const [menuOpen, setMenuOpen] = useState(false);
-  const nav: NavItem[] = config.nav;
+  const nav: NavLink[] = config.nav;
 
-  const link = (item: NavItem) => (
+  const link = (item: NavLink) => (
     <Link
       key={item.href}
       href={item.href}
@@ -85,7 +88,6 @@ export function SiteHeader({ config, currentPath, skipHref, skipLabel, label }: 
           {rest.map(link)}
         </nav>
         <div className="site-header-end">
-          <AccountArea />
           <button
             type="button"
             className="site-menu-button"
@@ -106,7 +108,6 @@ export function SiteHeader({ config, currentPath, skipHref, skipLabel, label }: 
       <div id="site-menu" className="site-menu-panel" data-open={menuOpen ? "true" : "false"} hidden={!menuOpen}>
         <nav aria-label={label || "Primary"}>
           <div className="site-menu-links">{nav.map(link)}</div>
-          <AccountArea layout="list" />
         </nav>
       </div>
     </header>
@@ -116,7 +117,7 @@ export function SiteHeader({ config, currentPath, skipHref, skipLabel, label }: 
 export function SiteFooter({ config, currentPath, note, label }: SiteFooterProps) {
   const pathname = usePathname() || "/";
   const path = currentPath ?? pathname;
-  const groups: FooterGroup[] = config.footerGroups ?? [];
+  const groups: FooterLinkGroup[] = config.footerGroups ?? [];
   const primary = config.nav.find((item) => item.href === "/") || config.nav[0];
 
   return (
