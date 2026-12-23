@@ -1095,6 +1095,7 @@
     }
   ],
   "footerNote": "This is an independent site run by its owner. It is not affiliated with Teal, Huntr, Simplify or any other job search tool. Estimates and comparisons are for information only and are not career, legal or financial advice.",
+  "contactEmail": "hello@job-application-tracker.net",
   "freeFirstLaunch": {
     "reason": "no_domain",
     "deferred": [
@@ -1102,6 +1103,7 @@
       "google_sign_in"
     ]
   },
+  "attribution": false,
   "analyticsTags": {
     "ga4": "G-LDYMQ0BRSD",
     "clarity": "zx22smfqmc",
