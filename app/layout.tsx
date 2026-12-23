@@ -8,6 +8,7 @@
 import "./frame.css";
 import "./globals.css";
 import AnalyticsTags from "@/components/site/AnalyticsTags";
+import { SiteEvents } from "@/components/SiteEvents";
 
 export const metadata = {
   title: "Shipsite Generated Site",
@@ -18,6 +19,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <>
       {children}
+      {/* The measurement kit's watcher: native pages render their chrome from
+          SiteChrome.tsx and never touch Layout.tsx's Header/Footer/ToolFrame, so
+          this root mount is what reports page_view there (and everywhere else;
+          the watcher installs once per page and SiteEvents dedupes itself). */}
+      <SiteEvents />
       <AnalyticsTags />
     </>
   );

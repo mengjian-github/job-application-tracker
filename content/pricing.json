@@ -15,6 +15,20 @@
       "primary": true
     }
   ],
+  "keywordSample": {
+    "title": "Pro's keyword comparison, shown end to end",
+    "illustrativeLabel": "Illustrative sample — try the same comparison locally",
+    "note": "One shape of a job: a resume excerpt, the posting's keyword requirements, and the exact output the local comparison returns — matched and missing keywords, in the order the posting asks for them. This is a sample of the tool's own output, not a customer result.",
+    "resumeHeading": "Resume excerpt",
+    "resume": "Data analyst with four years supporting a retail operations team. Runs the weekly stakeholder reporting pack to store managers, writes queries in SQL, and builds Looker Studio dashboards for the month-end numbers with Python and Excel.",
+    "jdHeading": "Job description excerpt",
+    "jd": "Requirements: SQL; Python or R for analysis; Looker or Tableau dashboards; dbt and Airflow for pipeline work; stakeholder reporting to store managers; strong Excel.",
+    "outputHeading": "Keyword comparison output",
+    "matchedHeading": "Matched keywords",
+    "matched": ["SQL", "Python", "Looker", "dashboards", "stakeholder", "reporting", "Excel"],
+    "missingHeading": "Missing keywords",
+    "missing": ["requirements", "advanced", "analysis", "Tableau", "dbt", "Airflow", "pipeline", "work", "store", "managers", "strong"]
+  },
   "sections": [
     {
       "id": "plans",
@@ -136,11 +150,11 @@
     },
     {
       "question": "How do I cancel?",
-      "answer": "Cancel any time. Pro stays active to the end of the period you paid for, then the tracker returns to the free plan. Applications stored on your device are never affected."
+      "answer": "Cancel any time from your billing settings, or ask through [the contact page](/contact/). Cancellation stops the next renewal: Pro stays active until the end of the period you paid for, then the tracker returns to the free plan. Applications stored on your device are never affected."
     },
     {
       "question": "Can I get a refund?",
-      "answer": "Refund eligibility, process and timing are stated on the [refund page](/refund/). If a payment went wrong, describe it through the [contact form](/contact/) with the date and amount."
+      "answer": "Refund requests are accepted within 14 days of the charge — the full terms are on the [refund page](/refund/). There is no partial refund for the unused months of a yearly plan unless the charge itself was wrong. If a payment went wrong, describe it through the [contact form](/contact/) with the date and amount."
     },
     {
       "question": "Does buying Pro upload my resume?",
@@ -199,7 +213,7 @@
             "name": "How do I cancel?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Cancel any time. Pro stays active to the end of the period you paid for, then the tracker returns to the free plan."
+              "text": "Cancel any time from your billing settings, or ask through the contact page. Cancellation stops the next renewal: Pro stays active until the end of the period you paid for, then the tracker returns to the free plan."
             }
           },
           {
@@ -207,7 +221,7 @@
             "name": "Can I get a refund?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Refund eligibility, process and timing are stated on the refund page."
+              "text": "Refund requests are accepted within 14 days of the charge — the full terms are on the refund page. There is no partial refund for the unused months of a yearly plan unless the charge itself was wrong."
             }
           },
           {
