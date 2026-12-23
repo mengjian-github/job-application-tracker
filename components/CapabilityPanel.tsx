@@ -43,6 +43,22 @@ export default function CapabilityPanel({
   const [result, setResult] = useState<CapabilityResult | null>(null);
   const [error, setError] = useState<string | null>(null);
 
+  // The stage the visitor has chosen in the stage select, kept in step with
+  // the select itself so the result region reflects it as soon as it changes
+  // (click, keyboard or select change) — without needing a run.
+  const stageInput = contract.inputs.find((i) => i.kind === "select" && i.id === "stage");
+  const [selectedStage, setSelectedStage] = useState<string | null>(() => {
+    const seed = values["stage"];
+    return seed === undefined || seed === null || seed === ""
+      ? null
+      : String(seed);
+  });
+  const selectedStageLabel =
+    selectedStage === null
+      ? null
+      : (stageInput?.options ?? []).find((o) => o.value === selectedStage)?.label ??
+        selectedStage;
+
   const setValue = useCallback((id: string, value: CapabilityValue) => {
     setValues((prev) => ({ ...prev, [id]: value }));
     setState((prev) => (prev === "working" ? prev : "idle"));
@@ -97,10 +113,13 @@ export default function CapabilityPanel({
               placeholder: input.placeholder,
               "aria-describedby": input.help ? `${id}-help` : undefined,
               onChange: (
-                e: React.ChangeEvent<
-                  HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement
-                >,
-              ) => setValue(input.id, e.target.value),
+                  e: React.ChangeEvent<
+                    HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement
+                  >,
+                ) => {
+                  if (input.id === "stage") setSelectedStage(e.target.value);
+                  setValue(input.id, e.target.value);
+                },
             };
 
             return (
@@ -243,6 +262,12 @@ export default function CapabilityPanel({
               <span className="capability-file-size">
                 {formatBytes(result.file.bytes)}
               </span>
+            </p>
+          ) : null}
+
+          {selectedStageLabel && (state !== "success" || !result) ? (
+            <p className="capability-selected-stage" data-selected-stage={selectedStage}>
+              {selectedStageLabel}
             </p>
           ) : null}
 
