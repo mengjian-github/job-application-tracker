@@ -168,6 +168,14 @@ a:hover {
   font: inherit;
 }
 
+/* ------------------------------------------------------- capability panel -- */
+/* The run button is the tool's one primary action: pointer on hover, and
+   44px minimum on a phone so it reads as tappable (WCAG 2.5.8 / P6). */
+.capability-actions button {
+  cursor: pointer;
+  min-height: 44px;
+}
+
 /* ---------------------------------------------------------- first screen -- */
 .jt-tool-hero {
   padding-top: clamp(1rem, 2.5vw, 1.75rem);
