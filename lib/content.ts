@@ -158,12 +158,21 @@ function stripEvidenceMarkers(value: string): string {
 function sanitizeProse(value: string): string {
   const normalized = stripEvidenceMarkers(String(value ?? "")).replace(VISITOR_HEADING_PREFIX, "").replace(/\bthis shard\b/gi, "this page").trim();
   if (!normalized) return "";
-  return (normalized.match(/[\s\S]*?(?:[.!?。！？]+(?=\s|$)|$)/g) ?? [])
-    .map((sentence) => sentence.trim())
+  // Sanitize sentence-by-sentence inside each paragraph, but keep the copy's
+  // own paragraph breaks (\n\n) and single line breaks: flattening them into
+  // spaces merged every paragraph into one and destroyed embedded blocks
+  // (the guide's CSV between --- lines) the pages split their rendering on.
+  return normalized
+    .split(/\n{2,}/)
+    .map((paragraph) =>
+      (paragraph.match(/[\s\S]*?(?:[.!?。！？]+(?=\s|$)|$)/g) ?? [])
+        .map((sentence) => sentence.trim())
+        .filter(Boolean)
+        .filter((sentence) => !VISITOR_PIPELINE_SENTENCE.test(sentence))
+        .join(" ")
+        .trim())
     .filter(Boolean)
-    .filter((sentence) => !VISITOR_PIPELINE_SENTENCE.test(sentence))
-    .join(" ")
-    .trim();
+    .join("\n\n");
 }
 
 export function sanitizePageContent(page: PageContent): PageContent {

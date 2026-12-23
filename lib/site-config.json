@@ -208,12 +208,27 @@
       "copyContractRef": "copy:372472de44da6aa853cb1c9d6438244110b833e9e15fa5e09196d5597d0222e7",
       "verdict": "not_applicable",
       "lastModified": "2026-12-22"
+    },
+    {
+      "path": "/how-to-track-job-applications/",
+      "contentKey": "how-to-track-job-applications",
+      "role": "guide",
+      "title": "How to Track Job Applications: 7 Fields + CSV Example",
+      "description": "Learn how to track job applications with seven fields, a worked example of five applications, and a starter CSV you can copy and import today.",
+      "index": true,
+      "navLabel": "How to Track Applications",
+      "lastModified": "2026-12-23",
+      "canonical": "/how-to-track-job-applications/"
     }
   ],
   "nav": [
     {
       "label": "Home",
       "href": "/"
+    },
+    {
+      "label": "How to Track Applications",
+      "href": "/how-to-track-job-applications/"
     },
     {
       "label": "Pricing",
@@ -1063,6 +1078,10 @@
           "href": "/"
         },
         {
+          "label": "How to Track Applications",
+          "href": "/how-to-track-job-applications/"
+        },
+        {
           "label": "Pricing",
           "href": "/pricing/"
         },
@@ -1095,6 +1114,8 @@
     }
   ],
   "footerNote": "This is an independent site run by its owner. It is not affiliated with Teal, Huntr, Simplify or any other job search tool. Estimates and comparisons are for information only and are not career, legal or financial advice.",
+  "contactEmail": "hello@job-application-tracker.net",
+  "attribution": false,
   "freeFirstLaunch": {
     "reason": "no_domain",
     "deferred": [

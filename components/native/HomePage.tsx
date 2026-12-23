@@ -102,7 +102,11 @@ export default function HomePage({ route, content }: NativeRouteProps) {
           <div className="jt-closing">
             <div>
               <h2>Start tracking today</h2>
-              <p>No sign-up. Your applications stay on your device, and your first follow-up takes a minute.</p>
+              <p>
+                No sign-up. Your applications stay on your device, and your first follow-up takes a minute. Not sure
+                what to record for each one? Read{" "}
+                <Link href="/how-to-track-job-applications/">how to track job applications</Link>.
+              </p>
             </div>
             <Link href="#tool" className="jt-btn jt-btn-primary">Track a follow-up now</Link>
           </div>

@@ -1,0 +1,147 @@
+{
+  "title": "How to Track Job Applications: 7 Fields + CSV Example",
+  "description": "Learn how to track job applications with seven fields, a worked example of five applications, and a starter CSV you can copy and import today.",
+  "h1": "How to Track Job Applications: A Step-by-Step Method",
+  "heroText": "The short answer: track seven fields, keep one next action and due date on every open application, and start each morning with the Today list. You can do this in a spreadsheet, or [open the free tracker](/) and let the Today view assemble that list for you. No account is required, and your records stay on your device.",
+  "ctas": [
+    {
+      "label": "Open the free tracker",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "seven-fields",
+      "title": "Step 1: Use seven fields, and stop there",
+      "body": "A useful job search tracker answers three questions: what did you apply for, where does it stand, and what happens next? These seven import columns answer those questions without turning your log into another job. The names below match the tracker's import fields.",
+      "items": [
+        {
+          "title": "Company",
+          "body": "The employer's name, written consistently so you can recognise a second application to the same organisation."
+        },
+        {
+          "title": "Role",
+          "body": "The job title as advertised, including its level or team where that distinguishes similar vacancies."
+        },
+        {
+          "title": "Applied Date",
+          "body": "The date you actually submitted, not the date you saved the advert. It gives you a reliable reference when deciding whether to chase."
+        },
+        {
+          "title": "Stage",
+          "body": "One current position from your fixed list. Change it when the employer moves you forward or closes the process, rather than adding stages for every email."
+        },
+        {
+          "title": "Due Date",
+          "body": "When the next action must happen. This date, rather than the application date alone, is what makes a follow-up timely."
+        },
+        {
+          "title": "Next Action",
+          "body": "One concrete thing you can complete, such as sending a follow-up, replying to a recruiter or preparing interview examples."
+        },
+        {
+          "title": "Resume Version",
+          "body": "The short filename or label of the resume you sent, such as resume-ops-v3. Keep a copy under that name so the label remains meaningful."
+        }
+      ]
+    },
+    {
+      "id": "worked-example",
+      "title": "Step 2: Work five applications through the fields",
+      "body": "Use Monday 18 May to Friday 22 May 2026 as our sample week. Today is Friday, 22 May. These five rows span different industries and stages; read the reasoning alongside each entry so you can apply it to your own search.",
+      "items": [
+        {
+          "title": "Northbank Clinic — Patient Access Coordinator (healthcare)",
+          "body": "Company: Northbank Clinic. Role: Patient Access Coordinator. Applied Date: 2026-05-11, one week ago. Stage: Applied, because there has been no reply. Due Date: 2026-05-22, so follow up today. Next Action: Send follow-up to hiring team. Resume Version: resume-patient-access-v2. The date is not a guess about their hiring process; it is your chosen prompt to check whether a polite nudge is warranted."
+        },
+        {
+          "title": "Fieldstone Freight — Operations Analyst (logistics)",
+          "body": "Company: Fieldstone Freight. Role: Operations Analyst. Applied Date: 2026-05-04. Stage: Interview, after a completed first interview. Due Date: 2026-05-20, which makes it overdue on our sample date. Next Action: Send thank-you email. Resume Version: resume-operations-v4. The missed date matters because an interview already produced momentum; deal with it first and set the next commitment."
+        },
+        {
+          "title": "Coppermill Studio — Junior Brand Designer (design)",
+          "body": "Company: Coppermill Studio. Role: Junior Brand Designer. Applied Date: 2026-05-15. Stage: Screening, after a recruiter asked for portfolio details. Due Date: 2026-05-27. Next Action: Reply with portfolio link if not yet sent; otherwise wait for recruiter. For a clean import, use one action instead: Next Action: Check recruiter reply and send portfolio link. Resume Version: resume-design-v1. The future date keeps this row out of today's list without losing it."
+        },
+        {
+          "title": "Alder & Finch — Store Planning Assistant (retail)",
+          "body": "Company: Alder & Finch. Role: Store Planning Assistant. Applied Date: 2026-05-08. Stage: Interview, with a second interview scheduled. Due Date: 2026-05-26. Next Action: Prepare two examples of stock analysis. Resume Version: resume-retail-v3. Interview preparation belongs here because it is the work due next; it need not become a separate stage."
+        },
+        {
+          "title": "Bluepine Robotics — Supply Chain Graduate (manufacturing)",
+          "body": "Company: Bluepine Robotics. Role: Supply Chain Graduate. Applied Date: 2026-04-21. Stage: Closed, after the employer confirmed it would not proceed. Due Date: leave blank. Next Action: None. Resume Version: resume-graduate-v1. Keeping the row gives you a record of where you applied, while closing it removes the need to chase it."
+        }
+      ]
+    },
+    {
+      "id": "stages-and-rules",
+      "title": "Step 3: Keep stages and follow-up rules deliberately small",
+      "body": "For this method, use five stages: Applied, Screening, Interview, Offer and Closed. Applied means submitted with no substantive employer response yet; Screening covers recruiter checks and application questions; Interview covers interviews and their preparation; Offer means an offer is being discussed. Closed covers rejection, withdrawal or your own decision to stop. Do not add a stage merely to describe an email or a mood.\n\nThree rules keep the system honest. First, every open row gets exactly one Next Action, written as an action you can finish rather than “wait” or “think about it.” Second, every open row gets a Due Date, including applications that appear quiet. Third, Closed rows never count as overdue: clear their Due Date when you close them. After an interview, sending a thank-you email is the natural next action. The [tracker on the home page](/) can generate a follow-up or thank-you draft from the record for you to copy and send yourself; it does not send the message for you."
+    },
+    {
+      "id": "morning-check",
+      "title": "Step 4: Do the five-minute morning check",
+      "body": "Once a day, open the tracker and work the Today list from top to bottom, dealing with overdue and due-today items first. For each application, either complete the Next Action and record what follows, or deliberately reschedule it with a realistic new Due Date. Update Stage when the employer's position has genuinely changed, and close the row if the process is over. Stop when Today is clear. You are not trying to work on every application every day; you are making sure every open application has a decided next step."
+    },
+    {
+      "id": "starter-csv",
+      "title": "Step 5: Copy and import the starter CSV",
+      "body": "Copy everything between the lines below into a plain-text file and save it as starter-applications.csv. It uses UTF-8 plain text, comma-separated columns, and double quotes around cells containing commas. The headers match the seven live import columns.\n\n---\nCompany,Role,Applied Date,Stage,Due Date,Next Action,Resume Version\n\"Northbank Clinic\",\"Patient Access Coordinator\",\"2026-05-11\",\"Applied\",\"2026-05-22\",\"Send follow-up to hiring team\",\"resume-patient-access-v2\"\n\"Fieldstone Freight\",\"Operations Analyst\",\"2026-05-04\",\"Interview\",\"2026-05-20\",\"Send thank-you email\",\"resume-operations-v4\"\n\"Coppermill Studio\",\"Junior Brand Designer\",\"2026-05-15\",\"Screening\",\"2026-05-27\",\"Check recruiter reply and send portfolio link\",\"resume-design-v1\"\n\"Alder & Finch\",\"Store Planning Assistant\",\"2026-05-08\",\"Interview\",\"2026-05-26\",\"Prepare two examples of stock analysis\",\"resume-retail-v3\"\n\"Bluepine Robotics\",\"Supply Chain Graduate\",\"2026-04-21\",\"Closed\",\"\",\"None\",\"resume-graduate-v1\"\n---\n\nTo reproduce the check, open the tracker, start the CSV import, choose starter-applications.csv and map each source header to its identically named destination field. In the preview, confirm that there are five rows, that the four open rows show dates and the Closed row has none, and that Next Action values stay in their own column. Confirm the import. Then import the same file a second time and check the preview and result: repeat applications should be flagged as duplicates rather than quietly added again. If your screen labels or behaviour differ from this walkthrough, record that step as needing correction against the current live build instead of assuming the method failed."
+    },
+    {
+      "id": "today-view",
+      "title": "From spreadsheet to Today view: what you should see",
+      "body": "After the verified import, switch to Today. On Friday 22 May in the sample week, Northbank Clinic and Fieldstone Freight are the rows that belong there: one is due today and the other is overdue. Fieldstone is the first thing to handle because its interview follow-up has already slipped.\n\nCoppermill Studio and Alder & Finch have later dates, so their actions are not due now; Bluepine Robotics is closed. Those rows remain available in the board and table views, where you can see their stages and dates without pretending they require attention this morning. Complete or reschedule the two Today items and Today shrinks accordingly. This is the payoff of importing a spreadsheet rather than merely copying its layout: your future-dated commitments remain stored, but the screen leads with work you can do now."
+    },
+    {
+      "id": "mistakes",
+      "title": "Common tracking mistakes, and the field that fixes each",
+      "body": "When a tracking system becomes annoying, the repair is usually a stricter rule, not another column. Use the mappings below to diagnose the problem quickly.",
+      "items": [
+        {
+          "title": "No follow-up date",
+          "body": "Fix it in Due Date and the open-row rule: an open application cannot be left without a next commitment. Use Closed, with an empty due date, when you genuinely intend to do nothing further."
+        },
+        {
+          "title": "Stage sprawl",
+          "body": "Fix it in Stage: return the row to one of the five stages and move the detail into the single Next Action. A recruiter call or portfolio request is usually work to do, not a new lifecycle stage."
+        },
+        {
+          "title": "Logging after the fact",
+          "body": "Fix it with Applied Date at submission and Next Action as soon as you apply. If you add an older application later, enter the real submission date and give yourself a sensible current due date rather than pretending the old date is today."
+        },
+        {
+          "title": "Forgetting which resume went out",
+          "body": "Fix it in Resume Version: record the label before sending and use that same label on the saved file. A vague value such as “new resume” cannot distinguish two versions."
+        }
+      ]
+    },
+    {
+      "id": "about-method",
+      "title": "About this method",
+      "body": "This method is designed around attention, not record-keeping for its own sake. Most tracking advice asks you to preserve everything about a vacancy, then leaves you to scan a wide table and decide what matters. Here, the fields are narrow because the daily decision is narrow: which open application deserves action now, and what exactly will you do? Dates make that decision explicit. A named stage supplies context, while a resume label protects a detail people commonly discover too late, during interview preparation.\n\nThe method also separates storage from priority. Keeping closed rows and future follow-ups in the same system preserves continuity without allowing every old application to compete for your morning. You can begin on paper or in a spreadsheet because the discipline is in the rules rather than the software. Moving into a dedicated tracker changes the interface, not the reasoning: import, check the preview and duplicates, then let due dates drive Today. It is not an automated application service or a job aggregator, and it will not decide whom an employer will hire. Its job is smaller and more dependable: prevent avoidable silence on your side. How to track job applications is ultimately a habit of closing small loops, and a job search tracker is most useful when it makes that habit easier than remembering everything yourself."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Should I track every job I consider, or only applications I have sent?",
+      "answer": "Track applications you have actually sent so Applied Date and Stage reflect a real employer process. Keeping a separate bookmark list for jobs you are merely considering prevents half-finished intentions from filling your follow-up view."
+    },
+    {
+      "question": "Do I need an account to keep this method in the tracker?",
+      "answer": "No. You can open the tracker and use it without registering, and your application records are stored locally on your device rather than uploaded to a personal account."
+    },
+    {
+      "question": "Will the tracker send my follow-up or thank-you messages automatically?",
+      "answer": "No. It generates drafts that you copy and send yourself. That keeps you in control of the recipient, timing and final wording."
+    },
+    {
+      "question": "How should I protect my records if I rely on browser storage?",
+      "answer": "Export a CSV backup periodically and keep the file somewhere you control. Browser data can be cleared by you or by browser maintenance; an exported file gives you a separate copy to import again."
+    },
+    {
+      "question": "Can I adapt this method while keeping a larger spreadsheet for research?",
+      "answer": "Yes. Keep salary research, commute notes and employer background in your research sheet, but maintain the operational fields and follow-up rules in the tracker. Import or update only when you decide to act on an opportunity, so the follow-up view stays focused on live commitments."
+    }
+  ]
+}
