@@ -121,6 +121,9 @@ function isDraft(v: unknown): v is Draft {
 export function saveStore(store: Store): void {
   if (typeof window === "undefined") return;
   window.localStorage.setItem(STORAGE_KEY, JSON.stringify(store));
+  // Every view of this board listens for the change, so a record written by
+  // any of them (the capability panel included) shows up everywhere at once.
+  window.dispatchEvent(new Event("jat-updated"));
 }
 
 export function clearStore(): void {
