@@ -173,7 +173,7 @@ export default function CapabilityPanel({
           </p>
         </div>
 
-        <div className="capability-result" data-result="">
+        <div className="capability-result" data-result="" data-tool-output="" data-jtbd-output="">
           {error ? (
             <p className="capability-error" role="alert">
               {error}
