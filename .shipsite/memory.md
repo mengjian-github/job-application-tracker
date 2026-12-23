@@ -20,4 +20,4 @@ _(none yet)_
 - 2026-12-23 · QA keeps finding: route-6:word-per-line:390px th "Stripe checkout" 2 words on 2 lines, 116px wide: the column is too narrow for its words; widen the label column (a min-width, or set terms above their values on narrow sc — why: it blocked 2 QA rounds; fix its cause, and check an earlier fix did not bring it back [seen 2×] (from run_84e562df-f4f-infra-qa)
 
 ## Lessons
-_(none yet)_
+- 2026-12-23 · SiteEvents is mounted once in app/layout.tsx so native (SiteChrome) pages report page_view; removing it silently drops analytics on /pricing/ etc. — why: Conversion-check finding: native pages rendered SiteChrome, not Layout.tsx, so 0/8 funnel steps had data. (from run_7dc49f06-370)

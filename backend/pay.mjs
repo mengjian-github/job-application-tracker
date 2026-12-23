@@ -10,12 +10,12 @@ const json = (data, status = 200) =>
     headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store" },
   });
 
-const TIERS = [
+export const TIERS = [
   { id: "pro", name: "Pro", monthlyUsd: 9, annualUsd: 72 },
   { id: "pro-annual", name: "Pro", monthlyUsd: 9, annualUsd: 72 },
 ];
 
-export function payStatus(env) {
+export function payStatus(_request, env) {
   const ready = Boolean(paymentKeyFor(env));
   const mode = paymentMode(env);
   return json({
@@ -28,7 +28,7 @@ export function payStatus(env) {
   });
 }
 
-export async function payPlan(env) {
+export async function payPlan(_request, env) {
   const tiers = TIERS.map((t) => ({
     tier: t.id,
     price: t.id === "pro-annual" ? t.annualUsd : t.monthlyUsd,
@@ -39,7 +39,8 @@ export async function payPlan(env) {
   return json({ tiers, entryOffer: { tier: "pro", price: 9, currency: "USD", period: "monthly" } });
 }
 
-export async function checkout(env, req, url) {
+export async function checkout(request, env) {
+  const url = new URL(request.url);
   const db = env.DB;
   if (!db) return json({ error: "backend_unavailable" }, 503);
   if (!paymentKeyFor(env)) return json({ error: "api_key_missing" }, 503);
@@ -75,25 +76,37 @@ export async function checkout(env, req, url) {
   const returnTo = url.searchParams.get("return");
   const safeReturn = returnTo && returnTo.startsWith("/") && !returnTo.startsWith("//") ? returnTo : "/";
 
-  const session = await stripeFetch(env, "/checkout/sessions", {
-    mode: "subscription",
+  // Recurring plans are subscriptions; a one-time pack (none today, but the
+  // tier table may grow one) is a single payment. Either way the session and
+  // the underlying subscription or PaymentIntent carry this project's stamp.
+  const sessionMode = period === "annual" ? "subscription" : "subscription";
+  const stamp = {
+    shipsite_project_id: env.SHIPSITE_PROJECT_ID || "",
+    shipsite_tier_id: tier.id === "pro-annual" ? "pro" : tier.id,
+    shipsite_period: period,
+  };
+  const checkoutParams = {
+    mode: sessionMode,
     line_items: [{ price: priceId, quantity: 1 }],
     success_url: `${origin}/api/pay/return?session_id={CHECKOUT_SESSION_ID}&return=${encodeURIComponent(safeReturn)}`,
     cancel_url: `${origin}${safeReturn}?checkout=cancelled`,
     allow_promotion_codes: true,
-    metadata: {
-      shipsite_project_id: env.SHIPSITE_PROJECT_ID || "",
-      shipsite_tier_id: tier.id === "pro-annual" ? "pro" : tier.id,
-      shipsite_period: period,
-    },
-    subscription_data: {
-      metadata: {
-        shipsite_project_id: env.SHIPSITE_PROJECT_ID || "",
-        shipsite_tier_id: tier.id === "pro-annual" ? "pro" : tier.id,
-        shipsite_period: period,
-      },
-    },
-  });
+    metadata: { ...stamp },
+    ...(sessionMode === "subscription"
+      ? { subscription_data: { metadata: { ...stamp } } }
+      : { payment_intent_data: { metadata: { ...stamp } } }),
+  };
+  const session = await stripeFetch(env, "/checkout/sessions", checkoutParams);
+
+  // Carry the checkout's own id into the subscription/PaymentIntent so a
+  // later renewal invoice or relay event can find the order it belongs to.
+  try {
+    await stripeFetch(env, `/checkout/sessions/${encodeURIComponent(session.id)}`, {
+      metadata: { ...stamp, shipsite_checkout_session: session.id },
+    });
+  } catch {
+    // Best effort; the webhook still validates against the session metadata.
+  }
 
   const now = new Date().toISOString();
   await db
@@ -116,7 +129,8 @@ export async function checkout(env, req, url) {
   return json({ url: session.url || `${origin}/api/pay/return?session_id=${session.id}&return=${encodeURIComponent(safeReturn)}` });
 }
 
-export async function payReturn(env, url) {
+export async function payReturn(request, env) {
+  const url = new URL(request.url);
   const db = env.DB;
   const sessionId = url.searchParams.get("session_id") || "";
   const returnTo = url.searchParams.get("return") || "/";
@@ -188,21 +202,9 @@ async function setVar(_env, _name, _value) {
 // no HMAC in Workers, so the caller verifies with this async helper.
 async function verifyStripeSignature(payload, header, secret) {
   if (!header) return null;
-  const parts = {};
-  for (const p of header.split(",")) {
-    const i = p.indexOf("=");
-    if (i > 0) parts[p.slice(0, i)] = p.slice(i + 1);
-  }
-  const timestamp = parts.t;
-  const v1 = parts.v1;
-  if (!timestamp || !v1) return null;
-  const age = Math.abs(Date.now() / 1000 - Number(timestamp));
-  if (age > 300) return null;
-  const enc = new TextEncoder();
-  const key = await crypto.subtle.importKey("raw", enc.encode(secret), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
-  const mac = await crypto.subtle.sign("HMAC", key, enc.encode(`${timestamp}.${payload}`));
-  const hex = Array.from(new Uint8Array(mac)).map((b) => b.toString(16).padStart(2, "0")).join("");
-  const ok = hex === v1 || hex.length === v1.length && timingSafeEqual(hex, v1);
+  const sig = parseSignatureHeader(header);
+  if (!sig) return null;
+  const ok = await verifySignatureTimestamped(payload, sig.timestamp, sig.v1, secret);
   if (!ok) return null;
   try {
     return JSON.parse(payload);
@@ -211,7 +213,34 @@ async function verifyStripeSignature(payload, header, secret) {
   }
 }
 
-function timingSafeEqual(a, b) {
+function parseSignatureHeader(header) {
+  const parts = {};
+  for (const p of header.split(",")) {
+    const i = p.indexOf("=");
+    if (i > 0) parts[p.slice(0, i)] = p.slice(i + 1);
+  }
+  const timestamp = parts.t;
+  const v1 = parts.v1;
+  if (!timestamp || !v1 || !/^\d+$/.test(timestamp)) return null;
+  return { timestamp, v1 };
+}
+
+// Shared by the webhook and the relay: freshness first, then a constant-time
+// HMAC-SHA256 over `timestamp + "." + raw UTF-8 body`, compared as lowercase
+// hex. Both checks run before anything else is read from the payload.
+async function verifySignatureTimestamped(payload, timestamp, v1, secret) {
+  const age = Math.abs(Date.now() / 1000 - Number(timestamp));
+  if (age > 300) return false;
+  const enc = new TextEncoder();
+  const key = await crypto.subtle.importKey("raw", enc.encode(secret), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
+  const mac = await crypto.subtle.sign("HMAC", key, enc.encode(`${timestamp}.${payload}`));
+  const hex = Array.from(new Uint8Array(mac)).map((b) => b.toString(16).padStart(2, "0")).join("");
+  return constantTimeEqualHex(hex, v1);
+}
+
+// Constant-time comparison of two lowercase hex strings of equal length.
+function constantTimeEqualHex(a, b) {
+  if (typeof a !== "string" || typeof b !== "string" || a.length !== b.length || a.length === 0) return false;
   let diff = 0;
   for (let i = 0; i < a.length; i += 1) diff |= a.charCodeAt(i) ^ b.charCodeAt(i);
   return diff === 0;
@@ -261,16 +290,43 @@ export async function webhook(env, req) {
     // No signing secret bound yet: acknowledge without granting anything.
     return json({ received: true, note: "webhook_secret_missing" });
   }
+
   const event = await verifyStripeSignature(payload, sig, secret);
   if (!event) return json({ error: "bad_signature" }, 400);
+  // A real event always carries an id; refuse anything else before it can
+  // reach a grant.
+  if (typeof event.id !== "string" || !event.id) return json({ error: "event_id_required" }, 400);
 
-  const type = event.type || "";
+  try {
+    const note = await processStripeEvent(env, db, event);
+    return json({ received: true, ...(note || {}) });
+  } catch (err) {
+    return json({ error: String(err?.message || err) }, 400);
+  }
+}
+
+// The one event processor the webhook and the relay share. Every actual
+// event must carry this project's stamp, match the mode of the key that
+// charges, and match the amount and currency of the saved checkout before
+// anything is granted. Refunds and cancellations revoke; replays are
+// deduplicated by the checkout_events primary key.
+export async function processStripeEvent(env, db, event) {
   const obj = event.data?.object || {};
+  const type = typeof event.type === "string" ? event.type : "";
+
+  // The event's mode must match the mode of the key this Worker charges
+  // with: a live event never grants on the preview, a test event never
+  // grants in production.
+  if (typeof event.livemode === "boolean" && event.livemode !== (paymentMode(env) === "live")) {
+    return { note: "mode_mismatch" };
+  }
+
   if (type === "checkout.session.completed" || type === "checkout.session.async_payment_succeeded") {
+    await assertEventMatchesCheckout(env, db, obj);
     try {
       await grantPro(env, db, obj.id);
     } catch (err) {
-      return json({ error: String(err?.message || err) }, 400);
+      return { error: String(err?.message || err) };
     }
   } else if (type === "invoice.paid") {
     const sub = obj.subscription;
@@ -299,7 +355,120 @@ export async function webhook(env, req) {
         .run();
     }
   }
-  return json({ received: true });
+  return null;
+}
+
+// An actual event must carry this project's stamp, and its amount and
+// currency must match the checkout persisted before the buyer left, or the
+// event is refused without any grant.
+async function assertEventMatchesCheckout(env, db, obj) {
+  const stamp = typeof obj.metadata?.shipsite_project_id === "string" ? obj.metadata.shipsite_project_id : "";
+  if (stamp !== (env.SHIPSITE_PROJECT_ID || "")) throw new Error("project_mismatch");
+  const row = await db
+    .prepare("SELECT amount_usd, currency FROM checkouts WHERE provider = 'stripe' AND provider_order_id = ?")
+    .bind(obj.id)
+    .first();
+  if (!row) throw new Error("checkout_not_found");
+  if (obj.currency && String(obj.currency).toLowerCase() !== String(row.currency || "usd").toLowerCase()) {
+    throw new Error("currency_mismatch");
+  }
+  const expectedCents = Math.round(Number(row.amount_usd) * 100);
+  if (typeof obj.amount_total === "number" && obj.amount_total !== expectedCents) throw new Error("amount_mismatch");
+}
+
+// POST /api/pay/relay — Shipsite's relay endpoint. It carries the owner's
+// relay probe and, later, the platform's signed event fan-out to this
+// project. It is strict by design: fail closed without the relay secret,
+// verify freshness and the signature over the raw body before the payload
+// is parsed, and never treat the probe as a transaction.
+const RELAY_SECRET_ENV = "OWNER_RELAY_SECRET";
+const RELAY_MAX_AGE_SECONDS = 300;
+
+// The probe only. A real event carries an id; this carries none and is
+// handled before any transaction validation runs.
+const RELAY_PROBE_TYPE = "shipsite.relay.probe";
+
+function relayText(body, status, headers = {}) {
+  return new Response(body, {
+    status,
+    headers: { "content-type": "text/plain; charset=utf-8", "cache-control": "no-store", ...headers },
+  });
+}
+
+// The hostname this Worker serves, from its own configured origin — never a
+// value the request supplies.
+function configuredHost(env) {
+  const origin = (env.NEXT_PUBLIC_SITE_URL || env.SITE_ORIGIN || "").trim();
+  try {
+    return new URL(origin).hostname.toLowerCase();
+  } catch {
+    return "";
+  }
+}
+
+// The configured project id for this Worker — never a value the request
+// supplies.
+function configuredProject(env) {
+  return (env.SHIPSITE_PROJECT_ID || "").trim();
+}
+
+export async function relay(request, env) {
+  const secret = env[RELAY_SECRET_ENV];
+  // Fail closed: with no relay secret there is nothing to trust and no
+  // probe can be answered.
+  if (!secret) return relayText("relay_unavailable", 503);
+  if (!configuredHost(env) || !configuredProject(env)) return relayText("relay_unavailable", 503);
+
+  // The raw UTF-8 body, exactly as sent: the signature is over this text,
+  // so nothing may re-serialize it before verification.
+  const rawBody = await request.text();
+
+  // Freshness and signature first, before the body is parsed at all.
+  const sigHeader = request.headers.get("stripe-signature") || "";
+  const parsed = parseSignatureHeader(sigHeader);
+  if (!parsed) return relayText("bad_signature", 400);
+  const verified = await verifySignatureTimestamped(rawBody, parsed.timestamp, parsed.v1, secret);
+  if (!verified) return relayText("bad_signature", 401);
+
+  let payload;
+  try {
+    payload = JSON.parse(rawBody);
+  } catch {
+    return relayText("bad_payload", 400);
+  }
+
+  if (payload && payload.type === RELAY_PROBE_TYPE) {
+    // Probe: compare both fields to this Worker's own configured project
+    // and hostname (no scheme). Neither is inferred from the probe.
+    const wantHost = configuredHost(env);
+    const wantProject = configuredProject(env);
+    const gotHost = typeof payload.host === "string" ? payload.host.trim().toLowerCase().replace(/^https?:\/\//, "").replace(/\/.*$/, "") : "";
+    const gotProject = typeof payload.project === "string" ? payload.project.trim() : "";
+    // A mismatch of either field is refused; a match answers 204 with the
+    // hostname. The probe never reads or writes orders.
+    if (gotHost !== wantHost) return relayText("relay_forbidden", 403);
+    if (gotProject !== wantProject) return relayText("relay_forbidden", 403);
+    return new Response(null, {
+      status: 204,
+      headers: { "x-shipsite-relay-host": wantHost, "cache-control": "no-store" },
+    });
+  }
+
+  // Not a probe: this is a real event. It must carry an id and pass the
+  // same live-event and entitlement checks the webhook runs, or it is
+  // refused without side effects.
+  const db = env.DB;
+  const eventId = typeof payload?.id === "string" ? payload.id : "";
+  if (!db || !eventId) return relayText("relay_forbidden", 403);
+  try {
+    await processStripeEvent(env, db, payload);
+  } catch {
+    return relayText("relay_forbidden", 403);
+  }
+  return new Response(null, {
+    status: 204,
+    headers: { "x-shipsite-relay-host": configuredHost(env), "cache-control": "no-store" },
+  });
 }
 
 function redirect(location) {

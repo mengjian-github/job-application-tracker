@@ -201,7 +201,7 @@ async function retainedStyle(request, response, env, ctx) {
 // JSON error is a defect.
 import { handleContact as contactMessage } from "./backend/contact.mjs";
 import { handleEvents } from "./backend/events.mjs";
-import { payStatus, checkout as payCheckout, payReturn, webhook as payWebhook, payPlan } from "./backend/pay.mjs";
+import { payStatus, checkout as payCheckout, payReturn, webhook as payWebhook, payPlan, relay as payRelay } from "./backend/pay.mjs";
 import { authConfig as accountConfig, authGoogleStart as accountStart, authGoogleCallback as accountCallback, authMe as accountMe, authLogout as accountLogout } from "./backend/auth.mjs";
 
 function json(data, status = 200, headers = {}) {
@@ -217,6 +217,7 @@ async function apiRouter(request, env) {
   if (path === "/api/_site/contact" && request.method === "POST") return contactMessage(request, env);
   if (path === "/api/_site/events" && request.method === "POST") return handleEvents(request, env);
   if (path === "/api/pay/checkout" && request.method === "GET") return payCheckout(request, env);
+  if (path === "/api/pay/relay" && request.method === "POST") return payRelay(request, env);
   if (path === "/api/pay/return" && request.method === "GET") return payReturn(request, env);
   if (path === "/api/pay/webhook" && request.method === "POST") return payWebhook(request, env);
   if (path === "/api/pay/plan" && request.method === "GET") return payPlan(request, env);

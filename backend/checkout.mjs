@@ -22,7 +22,15 @@ export function isCardNumber(v) {
   return typeof v === "string" && /\b(?:\d[ -]*?){13,19}\b/.test(v);
 }
 
+// Test seam: the offline harness injects a mock provider so no call leaves
+// the machine. Never set in a deployed Worker.
+let fetchImpl = null;
+export function setStripeFetchImplForTests(fn) {
+  fetchImpl = fn;
+}
+
 export async function stripeFetch(env, path, params, opts = {}) {
+  if (fetchImpl) return fetchImpl(env, path, params, opts);
   const key = paymentKeyFor(env);
   if (!key) {
     const err = new Error("PAYMENT_SECRET_KEY is not bound to this Worker");
@@ -83,4 +91,25 @@ export async function verifyCheckout(env, db, orderId) {
     if (intent.status !== "succeeded") throw new Error("payment_not_paid");
   }
   return { row, session };
+}
+
+// The exact body of the test harness's injected mock provider, returned by
+// stripeFetch's injected counterpart. Never shipped to a Worker; only the
+// offline harness in scripts/ calls this.
+export function offlineMockStripe(env, path, params, opts = {}) {
+  const recorded = { path, method: opts.method || "POST", params: { ...(params || {}) } };
+  if (path === "/checkout/sessions" && (opts.method || "POST") === "POST") {
+    const priceId = Array.isArray(params?.line_items) ? params.line_items[0]?.price || "" : "";
+    const mode = params?.mode || "subscription";
+    return {
+      id: "cs_test_offline_0001",
+      url: "offline-mock://checkout-session",
+      payment_status: "unpaid",
+      payment_intent: null,
+      mode,
+      line_items: [{ price: priceId }],
+      __recorded: recorded,
+    };
+  }
+  return { id: "offline_unknown", __recorded: recorded };
 }
