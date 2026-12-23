@@ -823,6 +823,15 @@
   vertical-align: middle;
 }
 
+/* A label cell ("Stripe checkout", "Payment details") keeps its words on one
+   line: the table scrolls in its own .ss-scroll box when the columns need
+   more room than a phone has. */
+.jt-table th {
+  min-width: 9rem;
+  overflow-wrap: normal;
+  white-space: nowrap;
+}
+
 .jt-table thead th {
   font-family: var(--font-heading);
   font-size: 0.9rem;

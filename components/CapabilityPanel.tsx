@@ -67,12 +67,14 @@ export default function CapabilityPanel({
 
   return (
     <div
-      className={className ? `capability ${className}` : "capability"}
-      data-capability={contract.id}
-      data-operation={contract.operation}
-      data-state={state}
-      aria-busy={busy}
-    >
+        className={className ? `capability ${className}` : "capability"}
+        data-capability={contract.id}
+        data-operation={contract.operation}
+        data-tool-id={contract.id}
+        data-state={state}
+        data-result={state === "success" ? "result" : ""}
+        aria-busy={busy}
+      >
       <div className="capability-head">
         <h2 id={headingId}>{contract.title}</h2>
         <p className="capability-summary">{contract.summary}</p>
@@ -154,6 +156,7 @@ export default function CapabilityPanel({
             type="button"
             className="capability-run"
             data-run=""
+            data-jtbd-action=""
             onClick={run}
             disabled={busy}
           >
