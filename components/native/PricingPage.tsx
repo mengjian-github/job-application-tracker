@@ -200,6 +200,7 @@ export default function PricingPage({ content }: { content: Record<string, unkno
 
         {/* Verifiable sample: the Pro comparison's own output shape, labelled as
             illustrative. No reviews, counts or countdown — free-first stays. */}
+        {sample ? (
         <div className="jt-shell">
           <section className="jt-section" id="sample" aria-labelledby="sample-title">
             <p className="jt-eyebrow">{sample.illustrativeLabel}</p>
@@ -238,6 +239,7 @@ export default function PricingPage({ content }: { content: Record<string, unkno
             </div>
           </section>
         </div>
+        ) : null}
 
         <div className="jt-shell">
           {sections.map((sec) => (
