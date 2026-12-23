@@ -2,7 +2,7 @@
   "title": "Job Application Tracker — No Sign-Up, Data Stays on Your Device",
   "description": "Track every job application free with no sign-up. A Today view of who to follow up, CSV import and export, copy-only email drafts. Your data stays on your device.",
   "h1": "Job Application Tracker",
-  "heroText": "Keep every application in one place on your own device — no account, nothing uploaded. The Today view shows who needs follow up today and the next action for each, the moment the page opens. Start blank or load a clearly marked sample set you can reset; the core tracker is free, and Pro adds local resume keyword comparisons ([see pricing](/pricing/)).",
+  "heroText": "Keep every application on your own device — no account, nothing uploaded. The Today view shows who needs follow up today and the next action for each, the moment the page opens. The core tracker is free, and Pro adds local resume keyword comparisons ([see pricing](/pricing/)).",
   "ctas": [
     {
       "label": "Start tracking applications",
@@ -18,7 +18,7 @@
       "items": [
         {
           "title": "Who to chase today",
-          "body": "Every application with a due date of today or earlier that is still open, in one list."
+          "body": "Every open application with a due date of today or earlier, in one list."
         },
         {
           "title": "Which resume went out",
@@ -26,7 +26,7 @@
         },
         {
           "title": "The next action",
-          "body": "Each application carries its next step, so a morning check takes seconds, not a scroll through notes."
+          "body": "Each application carries its next step, so a morning check takes seconds."
         }
       ]
     },
@@ -49,34 +49,23 @@
         },
         {
           "title": "Status and next action",
-          "body": "Switch stage with a click or the keyboard — no dragging required."
+          "body": "Switch stage with a click or the keyboard."
         }
       ]
     },
     {
       "id": "move",
-      "title": "Bring your job search spreadsheet over",
-      "body": "If your search lives in Google Sheets or Excel, export it as CSV and import it here with column mapping and a preview before anything is saved. Duplicate rows are flagged, not silently added.",
+      "title": "Move your spreadsheet in, see everything out",
+      "body": "Import a CSV from Google Sheets or Excel with column mapping and a preview; duplicate rows are flagged, not silently added. A board view lays applications out by stage, a table view shows the same records as rows, and filters by company, role, stage and due date cut the noise.",
       "items": [
         {
           "title": "Import with mapping",
-          "body": "Match your columns to the tracker's fields, check the preview, then confirm. Duplicates are flagged, not silently added."
+          "body": "Match your columns to the tracker's fields, check the preview, then confirm."
         },
         {
           "title": "Export csv, safely",
-          "body": "Download everything as a CSV that opens cleanly in any spreadsheet: commas, quotes and newlines inside a cell are escaped, and spreadsheet-dangerous prefixes are handled."
+          "body": "Download everything as a CSV that opens cleanly in any spreadsheet: commas, quotes and newlines inside a cell are escaped."
         },
-        {
-          "title": "Nothing locked in",
-          "body": "Export any time and an explicit clear button wipes local data on purpose — your tracker is never trapped here."
-        }
-      ]
-    },
-    {
-      "id": "board",
-      "title": "See the whole search at a glance",
-      "body": "A board view lays your applications out by stage, and an accessible table view shows the same records as rows. Filter by company, role, stage and due date to cut the noise.",
-      "items": [
         {
           "title": "Board view",
           "body": "Move an application between stages without dragging: pick the new status with a click or the keyboard."
@@ -84,25 +73,10 @@
         {
           "title": "Table view",
           "body": "A plain, screen-reader-friendly table of every application, sorted the way you need it."
-        }
-      ]
-    },
-    {
-      "id": "drafts",
-      "title": "Follow-up and thank-you drafts, ready to copy",
-      "body": "Generate an editable interview thank-you or follow-up email draft from the selected job's details, then copy it into your own inbox. Drafts are copy only — the tool never sends anything on your behalf.",
-      "steps": [
-        {
-          "title": "Pick the application",
-          "body": "Choose the job you want to write about."
         },
         {
-          "title": "Get the draft",
-          "body": "A first draft using that job's company, role, contact and dates."
-        },
-        {
-          "title": "Edit and copy",
-          "body": "Adjust the wording, copy it, send it from your own account."
+          "title": "Nothing locked in",
+          "body": "Export any time; an explicit clear button wipes local data on purpose."
         }
       ]
     },
@@ -113,18 +87,13 @@
       "items": [
         {
           "title": "Why the core stays free",
-          "body": "Paid trackers gate the basics: Teal's free plan caps job description keyword matching at the top five [Teal](https://www.tealhq.com/pricing), and Huntr's free plan stops at 100 saved jobs [Huntr](https://www.huntr.co/pricing) (both pricing pages read 2 December 2026). Tracking applications itself costs nothing to run here, so it is free."
+          "body": "Paid trackers gate the basics — Teal's free plan caps keyword matching at the top five, Huntr's stops at 100 saved jobs [Teal](https://www.tealhq.com/pricing), [Huntr](https://www.huntr.co/pricing) (read 2 December 2026). Tracking applications costs nothing to run here, so it is free."
         },
         {
           "title": "What it does not do",
-          "body": "No cloud sync, no automatic applications, and no invented ATS score. Details and limits are in the [privacy policy](/privacy/) and [terms](/terms/)."
+          "body": "No cloud sync, no automatic applications, and no invented ATS score. Follow-up and thank-you drafts are copy-only: an editable draft is generated from the selected job's details for you to edit and send from your own inbox — the tool never sends anything. Details in the [privacy policy](/privacy/) and [terms](/terms/)."
         }
       ]
-    },
-    {
-      "id": "start",
-      "title": "Start your tracker now",
-      "body": "Open Today, add your first application, and never lose the next step again."
     }
   ],
   "faq": [
@@ -139,10 +108,6 @@
     {
       "question": "Can I use it on my phone?",
       "answer": "Yes. The layout works from a 320px phone screen up to desktop, and every control is reachable by keyboard. If something breaks on your device, describe it through the [contact form](/contact/)."
-    },
-    {
-      "question": "Does the tracker send emails for me?",
-      "answer": "No. Interview thank-you and follow-up drafts are generated from the job's details for you to edit and copy. Sending stays in your own inbox, where it belongs."
     },
     {
       "question": "What happens if I clear my browser data?",
@@ -215,14 +180,6 @@
             "acceptedAnswer": {
               "@type": "Answer",
               "text": "Yes. The layout works from a 320px phone screen up to desktop, and every control is reachable by keyboard."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Does the tracker send emails for me?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "No. Interview thank-you and follow-up drafts are generated from the job's details for you to edit and copy. Sending stays in your own inbox."
             }
           },
           {

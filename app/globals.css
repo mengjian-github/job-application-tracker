@@ -68,7 +68,7 @@ a:hover {
 
 /* ------------------------------------------------------------ sections ---- */
 .jt-section {
-  padding-block: clamp(2.75rem, 6vw, 5rem);
+  padding-block: clamp(1.25rem, 2.5vw, 1.75rem);
 }
 
 .jt-section-alt {
@@ -100,7 +100,7 @@ a:hover {
 
 /* -------------------------------------------------------------- prose ----- */
 .jt-prose {
-  max-width: 68ch;
+  max-width: 72ch;
   color: var(--text);
 }
 
@@ -119,8 +119,9 @@ a:hover {
   padding: 0;
   list-style: none;
   display: grid;
-  gap: 0.65em;
-  max-width: 68ch;
+  gap: 0.75em 2rem;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  max-width: none;
 }
 
 .jt-list li {
@@ -139,10 +140,24 @@ a:hover {
   background: var(--accent);
 }
 
+/* Form controls: a visible edge at 3:1 against the paper (WCAG 1.4.11). */
+.capability-field input,
+.capability-field select,
+.capability-field textarea {
+  box-sizing: border-box;
+  width: 100%;
+  border: 1px solid var(--ink-muted);
+  border-radius: var(--radius-control);
+  background: var(--surface);
+  color: var(--ink);
+  padding: 0.55rem 0.7rem;
+  font: inherit;
+}
+
 /* ---------------------------------------------------------- first screen -- */
 .jt-tool-hero {
-  padding-top: clamp(1.25rem, 3vw, 2.25rem);
-  padding-bottom: clamp(2.5rem, 5vw, 4rem);
+  padding-top: clamp(1rem, 2.5vw, 1.75rem);
+  padding-bottom: clamp(2rem, 4vw, 3rem);
 }
 
 .jt-tool-title {

@@ -25,7 +25,7 @@ export const capabilityContracts: CapabilityContract[] = [
     id: "job-application-tracker",
     title: "Job application tracker",
     summary:
-      "Keep every application, its stage and the next action in one board, on this device.",
+      "Free: keep every application, its stage and the next action in one board, on this device. Pro adds local resume keyword comparisons — coming soon.",
     operation: "save-application",
     params: {},
     execution: "client",

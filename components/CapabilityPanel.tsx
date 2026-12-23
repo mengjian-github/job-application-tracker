@@ -94,7 +94,6 @@ export default function CapabilityPanel({
       <div className="capability-head">
         <h2 id={headingId}>{contract.title}</h2>
         <p className="capability-summary">{contract.summary}</p>
-        <p className="capability-privacy">{contract.privacyNote}</p>
       </div>
 
       <div className="capability-body">
@@ -273,6 +272,10 @@ export default function CapabilityPanel({
 
           {!result && !error ? (
             <p className="capability-empty">{contract.states.empty}</p>
+          ) : null}
+
+          {state === "success" && contract.privacyNote ? (
+            <p className="capability-privacy">{contract.privacyNote}</p>
           ) : null}
         </div>
       </div>

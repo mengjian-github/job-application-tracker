@@ -181,53 +181,52 @@ export default function PricingPage({ content }: { content: Record<string, unkno
         </div>
 
         <div className="jt-shell">
-          {sections.map((sec) =>
-            sec.id === "plans" ? null : (
-              <section
-                key={sec.id}
-                id={sec.id}
-                className="jt-section"
-                aria-labelledby={`${sec.id}-title`}
-              >
-                <h2 id={`${sec.id}-title`}>{sec.title}</h2>
-                {sec.body
-                  ? sec.body.split("\n\n").map((p, i) => (
-                      <p key={i} className="jt-prose">
-                        {renderCopy(p)}
-                      </p>
-                    ))
-                  : null}
-                {sec.items?.length ? <SectionItems items={sec.items} /> : null}
-                {sec.id === "compare" ? (
-                  <div className="ss-scroll jt-compare">
-                    <table className="jt-table">
-                      <caption className="jt-compare-caption">
-                        Free and Pro, side by side
-                      </caption>
-                      <thead>
-                        <tr>
-                          {COMPARISON.head.map((h, i) => (
-                            <th key={i} scope="col">
-                              {h}
-                            </th>
+          {sections.map((sec) => (
+            <section
+              key={sec.id}
+              id={sec.id}
+              className="jt-section"
+              aria-labelledby={`${sec.id}-title`}
+            >
+              <h2 id={`${sec.id}-title`}>{sec.title}</h2>
+              {sec.body
+                ? sec.body.split("\n\n").map((p, i) => (
+                    <p key={i} className="jt-prose">
+                      {renderCopy(p)}
+                    </p>
+                  ))
+                : null}
+              {sec.items?.length ? <SectionItems items={sec.items} /> : null}
+              {sec.table ? (
+                <div className="ss-scroll jt-compare">
+                  <table className="jt-table">
+                    <caption className="jt-compare-caption">
+                      {sec.table.caption ?? "Free and Pro, side by side"}
+                    </caption>
+                    <thead>
+                      <tr>
+                        {sec.table.columns.map((h, i) => (
+                          <th key={i} scope="col">
+                            {h}
+                          </th>
+                        ))}
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {sec.table.rows.map((row) => (
+                        <tr key={row.cells[0]}>
+                          <th scope="row">{row.cells[0]}</th>
+                          {row.cells.slice(1).map((cell, i) => (
+                            <td key={i}>{cell}</td>
                           ))}
                         </tr>
-                      </thead>
-                      <tbody>
-                        {COMPARISON.rows.map((row) => (
-                          <tr key={row[0]}>
-                            <th scope="row">{row[0]}</th>
-                            <td>{row[1]}</td>
-                            <td>{row[2]}</td>
-                          </tr>
-                        ))}
-                      </tbody>
-                    </table>
-                  </div>
-                ) : null}
-              </section>
-            ),
-          )}
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              ) : null}
+            </section>
+          ))}
 
           {faqList.length ? (
             <section className="jt-section" id="faq" aria-labelledby="faq-title">

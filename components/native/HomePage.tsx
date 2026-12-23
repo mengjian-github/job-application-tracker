@@ -42,7 +42,7 @@ export default function HomePage({ route, content }: NativeRouteProps) {
         <div className="jt-hero">
           <div className="jt-shell">
             <h1>{hero.h1 ?? hero.title}</h1>
-            {hero.heroText ? <p className="jt-hero-lede">{hero.heroText}</p> : null}
+            {hero.heroText ? <p className="jt-hero-lede">{renderCopy(hero.heroText, "hero")}</p> : null}
             {ctas.length ? (
               <div className="jt-hero-ctas" role="group" aria-label="Main actions">
                 {ctas.map((cta) => (
