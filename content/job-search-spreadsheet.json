@@ -1,0 +1,131 @@
+{
+  "title": "Job Search Spreadsheet Template: Columns + Example Row",
+  "description": "Ready-to-use job search spreadsheet template: the columns, a filled example row, and 5 steps to set it up in Google Sheets — then import it into the tracker.",
+  "h1": "Job Search Spreadsheet Template: Columns, Stages, and Next Steps",
+  "heroText": "The short answer: a job search spreadsheet needs nine columns — company, role, date applied, stage, next action, next-action due date, resume version, contact, and job posting/notes — plus one filled example row so every later row has a pattern to follow. This page gives you both, walks you through setting the sheet up in Google Sheets (or Excel — the same columns apply), and shows you how to move the finished sheet into the [free tracker on the home page](/), where no account is required and your data stays on your device.",
+  "ctas": [
+    {
+      "label": "Open the free tracker",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "columns",
+      "title": "The columns a job search sheet needs",
+      "body": "A job hunt spreadsheet only has to answer three questions: what did you apply for, where does it stand, and what happens next? Nine columns answer all three. Paste this header row into row 1:\n\nCompany,Role,Date Applied,Stage,Next Action,Next Action Due,Resume Version,Contact,Job Posting / Notes\n\nEach column has one job, and the names are chosen so they map cleanly onto the tracker's import fields later.",
+      "items": [
+        {
+          "title": "Company",
+          "body": "The employer's name, spelled consistently so a second application to the same organisation is recognisable at a glance."
+        },
+        {
+          "title": "Role",
+          "body": "The job title as advertised, including level or team when that distinguishes two similar vacancies."
+        },
+        {
+          "title": "Date Applied",
+          "body": "The date you actually submitted the application, not the date you saved the advert. It anchors any decision about whether to chase."
+        },
+        {
+          "title": "Stage",
+          "body": "One value from a short fixed list (see the stages section below) describing where the process currently stands."
+        },
+        {
+          "title": "Next Action",
+          "body": "One concrete thing you can finish — send a follow-up, reply to a recruiter, prepare interview examples. Never \"wait\" or \"think about it.\""
+        },
+        {
+          "title": "Next Action Due",
+          "body": "The date the next action must happen by. This, not the application date, is what makes a follow-up timely."
+        },
+        {
+          "title": "Resume Version",
+          "body": "The short label of the resume you sent, such as resume-ops-v3, with a copy kept under that exact name."
+        },
+        {
+          "title": "Contact",
+          "body": "The recruiter or hiring manager's name and how to reach them, so a follow-up goes to a person rather than a black-hole inbox."
+        },
+        {
+          "title": "Job Posting / Notes",
+          "body": "The URL of the advert plus anything worth remembering about the conversation so far. Keep it short; this column is a reminder, not a diary."
+        }
+      ]
+    },
+    {
+      "id": "example-row",
+      "title": "A filled example row",
+      "body": "Header rows on their own don't teach anything — the second row is what shows a future you how to use the sheet. Here is a complete row 2 you can paste below the header, using the same sample application the tracker shows when it opens. Treat it as a placeholder to overwrite with your first real application:\n\nNorthbank Clinic,Patient Access Coordinator,2026-05-11,Applied,Send follow-up to hiring team,2026-05-22,resume-patient-access-v2,T. Alvarez (talent team),\n\nReading it across: applied 2026-05-11, no reply after a week, so the stage is Applied and the next action is a follow-up to the named contact, due 2026-05-22 — which would put it in today's follow-up list on that date. The resume label points at a file you actually kept, and the posting URL goes in the notes column (left empty here to keep the row short). That is the whole grammar of a job search tracking spreadsheet: every open row reads like this one, and nothing needs more columns than these nine."
+    },
+    {
+      "id": "setup",
+      "title": "Set it up in Google Sheets in 5 steps",
+      "body": "From a blank browser tab to a working sheet takes about two minutes. The same five steps work in Excel if you prefer an excel job search tracker — only the menu names differ slightly.",
+      "items": [
+        {
+          "title": "Step 1: Open a blank sheet",
+          "body": "Go to sheets.google.com and start a new blank spreadsheet. Delete any default sample content so row 1 is empty."
+        },
+        {
+          "title": "Step 2: Paste the header row",
+          "body": "In cell A1, paste: Company,Role,Date Applied,Stage,Next Action,Next Action Due,Resume Version,Contact,Job Posting / Notes. If it lands in one cell, use Data → Split text to columns."
+        },
+        {
+          "title": "Step 3: Paste the example row",
+          "body": "In cell A2, paste the Northbank Clinic example row from above, so the sheet has a filled pattern and Format → Date settings apply to a real value immediately."
+        },
+        {
+          "title": "Step 4: Freeze the header row",
+          "body": "Use View → Freeze → 1 row so the headers stay visible when the list grows past one screen."
+        },
+        {
+          "title": "Step 5: Name and save it",
+          "body": "Give the file a clear name such as job-search-tracker and confirm it is saved. Google Sheets saves automatically; in Excel, save the .xlsx to a folder you will find again."
+        }
+      ]
+    },
+    {
+      "id": "stages",
+      "title": "Track stages without formulas",
+      "body": "A common mistake is turning the stage column into a formula project — dropdowns, conditional formatting, colour rules, progress counters. None of it is needed, and all of it is fragile when the sheet is shared or reopened months later.\n\nInstead, keep a short fixed set of values and type them by hand into the Stage column: Applied, Screening, Interview, Offer, Closed. Applied means submitted with no substantive reply yet; Screening covers recruiter checks; Interview covers interviews and their preparation; Offer means an offer is being discussed; Closed covers rejections, withdrawals, and processes you chose to stop. Never invent a stage for an email or a mood — the stage records the employer's position, not your feelings about it.\n\nThe follow-up work is done by two other columns, not the stage: Next Action says what you will do, and Next Action Due says when. When the stage is Closed, clear the due date so a finished process never surfaces as overdue. That hand-typed discipline is the whole mechanism, and it travels intact into the tracker when you import."
+    },
+    {
+      "id": "limits",
+      "title": "When a spreadsheet stops working",
+      "body": "A job search tracking spreadsheet is a fine tool, and for many searches it is enough. It begins to cost more than it returns in three situations.\n\nFirst, several live processes at once. When five or more applications are open in different stages, scanning the whole grid to find what needs attention takes longer than the follow-ups themselves.\n\nSecond, missed follow-ups. A sheet stores your due dates but does nothing to surface them; unless you open the file and hunt for dates yourself, an interview-stage row can sit overdue for days with no signal.\n\nThird, upkeep that waits for the next sit-down. A sheet is comfortable at a computer and awkward to update on the go, which is exactly when the recruiter calls and the quick update goes unwritten — the spreadsheet waits. The tracker is built the other way round: it runs in the browser on the CPU, with no WebGPU and no large model, so a phone gets the same core free job as a desktop — add, search, filter, export, backup, import, stage switch and cell-safe export all work the same on the phone you already carry.\n\nWhen you hit one of these tipping points, the fix is not more columns or formulas. It is a tool whose first screen shows today's follow-ups. If you would rather understand the method before switching, the [guide to tracking job applications](/how-to-track-job-applications/) walks through the same fields and rules in more depth."
+    },
+    {
+      "id": "import",
+      "title": "Move your sheet into the tracker",
+      "body": "The [tracker on the home page](/) imports your spreadsheet directly: no account to create, and your records stay on your device.\n\nTo prepare the file in Google Sheets, use File → Download → Comma-separated values (.csv). Your nine headers and every data row travel into that one CSV file unchanged.\n\nThen, in the tracker, start the CSV import, choose your file, and map each source column to its destination field — the names match, so this is mostly confirming them. The preview that follows shows exactly which rows will be created before anything is committed, and a row that already exists is flagged as a duplicate rather than silently added a second time.\n\nYou can verify the whole pipeline yourself in under a minute. Take the header row plus the single Northbank Clinic example row, export them as CSV, import the file into the tracker, and check the preview: one row, with the stage reading Applied and the due date 2026-05-22 in its own field. Then import the same file a second time — the preview should flag the Northbank Clinic row as a duplicate, confirming nothing is double-counted. When that check passes, export your real sheet and bring the whole history over the same way."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Where can I learn the same method as a step-by-step guide?",
+      "answer": "The [how to track job applications guide](/how-to-track-job-applications/) walks the same seven operational fields through a worked week, with a starter CSV and the follow-up rules this page summarises."
+    },
+    {
+      "question": "Does this job search spreadsheet template work in Excel as well as Google Sheets?",
+      "answer": "Yes. The same nine columns, the example row, and the hand-typed stage values all work in Excel; only the menu names for freezing a row and downloading a CSV differ. An Excel file also imports into the tracker once saved as CSV."
+    },
+    {
+      "question": "How many columns is too many for a job hunt spreadsheet?",
+      "answer": "Anything beyond the nine listed here tends to go unmaintained within a week. If you feel a tenth column is essential, add it to the notes column as text rather than as new structure, so the header row stays stable for import."
+    },
+    {
+      "question": "What should I put in the stage column if an employer gives no update at all?",
+      "answer": "Leave the stage as Applied and set a follow-up next action with a due date roughly a week after applying. The silence itself is information: the sheet prompts you to chase it politely, rather than letting it drift."
+    },
+    {
+      "question": "Do I need to delete the example row before importing my own applications?",
+      "answer": "No. The Northbank Clinic row is labelled as a sample to replace, and the import preview shows you exactly which rows will be created — simply overwrite row 2 with your first real application, or delete it before export if you prefer."
+    },
+    {
+      "question": "Can I keep using the sheet after importing it into the tracker?",
+      "answer": "You can, but the usual reason to import is that the sheet's limits have arrived — too many live processes, no surfaced due dates, upkeep that waits for a sit-down — which the tracker handles on a phone as readily as on a computer. Keeping two systems in parallel means updating both; most people export the sheet as a backup archive and let the tracker take over."
+    }
+  ]
+}

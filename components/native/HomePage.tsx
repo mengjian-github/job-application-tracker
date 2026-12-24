@@ -4,6 +4,15 @@ import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import CapabilityBoard from "./CapabilityBoard";
 import SectionItems from "./SectionItems";
 import { siteConfig } from "@/lib/site-config";
+
+// Fields a Today entry keeps: derived from the sections below (today, record),
+// drawn as a code table so a scanner lands on what the prose explains.
+const RECORD_FIELDS: { field: string; detail: string }[] = [
+  { field: "Company and role", detail: "Date applied, interview dates booked" },
+  { field: "Job description and notes", detail: "Posting pasted once, kept with the entry" },
+  { field: "Contact and resume version", detail: "Who you spoke to, which resume went out" },
+  { field: "Status and next action", detail: "Stage, plus the next step and its due date" },
+];
 import type { NativeRouteProps } from "./registry";
 
 const config = siteConfig;
@@ -67,7 +76,34 @@ export default function HomePage({ route, content }: NativeRouteProps) {
                   <p key={i} className="jt-prose">{renderCopy(p)}</p>
                 ))
               : null}
-            {sec.items?.length ? <SectionItems items={sec.items} /> : null}
+            {sec.items?.length ? (
+              <div className={sec.id === "record" ? "jt-section-rows jt-section-rows--with-aside" : "jt-section-rows"}>
+                <div>
+                  <SectionItems items={sec.items} />
+                </div>
+                {sec.id === "record" ? (
+                  <aside className="jt-section-aside" aria-label="Fields each entry keeps">
+                    <table className="jt-table jt-table--compact">
+                      <caption className="sr-only">Fields each application entry keeps</caption>
+                      <thead>
+                        <tr>
+                          <th scope="col">Field</th>
+                          <th scope="col">Kept with the entry</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {RECORD_FIELDS.map((row) => (
+                          <tr key={row.field}>
+                            <th scope="row">{row.field}</th>
+                            <td>{row.detail}</td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </aside>
+                ) : null}
+              </div>
+            ) : null}
           </section>
         ))}
 
