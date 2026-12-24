@@ -94,7 +94,7 @@
     {
       "id": "limits",
       "title": "When a spreadsheet stops working",
-      "body": "A job search tracking spreadsheet is a fine tool, and for many searches it is enough. It begins to cost more than it returns in three situations.\n\nFirst, several live processes at once. When five or more applications are open in different stages, scanning the whole grid to find what needs attention takes longer than the follow-ups themselves.\n\nSecond, missed follow-ups. A sheet stores your due dates but does nothing to surface them; unless you open the file and hunt for dates yourself, an interview-stage row can sit overdue for days with no signal.\n\nThird, desktop-only maintenance. A sheet is comfortable at a desk and awkward on a phone between meetings, which is exactly when the recruiter calls and the quick update goes unwritten.\n\nWhen you hit one of these tipping points, the fix is not more columns or formulas. It is a tool whose first screen shows today's follow-ups. If you would rather understand the method before switching, the [guide to tracking job applications](/how-to-track-job-applications/) walks through the same fields and rules in more depth."
+      "body": "A job search tracking spreadsheet is a fine tool, and for many searches it is enough. It begins to cost more than it returns in three situations.\n\nFirst, several live processes at once. When five or more applications are open in different stages, scanning the whole grid to find what needs attention takes longer than the follow-ups themselves.\n\nSecond, missed follow-ups. A sheet stores your due dates but does nothing to surface them; unless you open the file and hunt for dates yourself, an interview-stage row can sit overdue for days with no signal.\n\nThird, upkeep that waits for the next sit-down. A sheet is comfortable at a computer and awkward to update on the go, which is exactly when the recruiter calls and the quick update goes unwritten — the spreadsheet waits. The tracker is built the other way round: it runs in the browser on the CPU, with no WebGPU and no large model, so a phone gets the same core free job as a desktop — add, search, filter, export, backup, import, stage switch and cell-safe export all work the same on the phone you already carry.\n\nWhen you hit one of these tipping points, the fix is not more columns or formulas. It is a tool whose first screen shows today's follow-ups. If you would rather understand the method before switching, the [guide to tracking job applications](/how-to-track-job-applications/) walks through the same fields and rules in more depth."
     },
     {
       "id": "import",
@@ -125,7 +125,7 @@
     },
     {
       "question": "Can I keep using the sheet after importing it into the tracker?",
-      "answer": "You can, but the usual reason to import is that the sheet's limits have arrived — too many live processes, no surfaced due dates, desktop-only upkeep. Keeping two systems in parallel means updating both; most people export the sheet as a backup archive and let the tracker take over."
+      "answer": "You can, but the usual reason to import is that the sheet's limits have arrived — too many live processes, no surfaced due dates, upkeep that waits for a sit-down — which the tracker handles on a phone as readily as on a computer. Keeping two systems in parallel means updating both; most people export the sheet as a backup archive and let the tracker take over."
     }
   ]
 }
