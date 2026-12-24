@@ -1,0 +1,72 @@
+{
+  "title": "Job Application Tracker Google Sheets Template + Formula",
+  "description": "Copy a seven-column job application tracker Google Sheets layout, add stage dropdowns and a follow-up formula, then export CSV and import it here.",
+  "h1": "Build a Google Sheets Job Application Tracker in Seven Columns",
+  "heroText": "The short answer: seven columns plus one follow-up rule is all the sheet needs. Each row records one application — company, role, applied date, stage, next action date, contact and resume version — and a formula built on TODAY() flags the rows whose next action date has arrived. When you want that list without formulas, [open the free tracker](/): its Today view shows who to chase each morning, and it computes everything on your device with no account. This page builds the sheet first, then moves it into the tool in one import.",
+  "ctas": [
+    {
+      "label": "Open the free tracker",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "Start from the spreadsheet template",
+      "href": "/job-search-spreadsheet/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "seven-columns",
+      "title": "Step 1: Set up the seven columns",
+      "body": "Open a blank Google Sheet and type these headers into row 1, columns A to G. The order matters if you plan to export to CSV and import into the tracker later, because it keeps the mapping obvious:\n\nA: Company\nB: Role\nC: Applied Date\nD: Stage\nE: Next Action Date\nF: Contact\nG: Resume Version\n\nFormat columns C and E as dates (Format → Number → Date, or type dates as 2026-06-01 so Sheets recognises them). Every other column is plain text. These five worked example rows show the sheet doing its job — read the reasoning in each so you can copy the habit, not just the values:",
+      "items": [
+        {
+          "title": "Row 2 — Harlow Dental Group, Reception Coordinator",
+          "body": "Company: Harlow Dental Group. Role: Reception Coordinator. Applied Date: 2026-06-01. Stage: Applied. Next Action Date: 2026-06-08. Contact: hiring@harlowdental.example — the recruiter's address from the advert. Resume Version: resume-reception-v2. One week from application to a check-in is a reasonable default when nobody has replied."
+        },
+        {
+          "title": "Row 3 — Kestrel Logistics, Dispatch Planner",
+          "body": "Company: Kestrel Logistics. Role: Dispatch Planner. Applied Date: 2026-05-26. Stage: Interview. Next Action Date: 2026-06-05. Contact: Priya Nair (recruiter). Resume Version: resume-dispatch-v3. After a first interview, the next action date is the thank-you and preparation deadline, not a chase date."
+        },
+        {
+          "title": "Row 4 — Marlowe Library, Archive Assistant",
+          "body": "Company: Marlowe Library. Role: Archive Assistant. Applied Date: 2026-06-03. Stage: Screening. Next Action Date: 2026-06-10. Contact: Tom Rees (hiring manager). Resume Version: resume-archive-v1. Screening usually means a recruiter call is being arranged, so the next action is a reply, not a chase."
+        },
+        {
+          "title": "Row 5 — Ashgate Facilities, Maintenance Scheduler",
+          "body": "Company: Ashgate Facilities. Role: Maintenance Scheduler. Applied Date: 2026-05-20. Stage: Applied. Next Action Date: 2026-05-27. Contact: careers@ashgate.example. Resume Version: resume-scheduler-v2. This row's date has passed, which is exactly what the follow-up formula in step 3 exists to catch."
+        },
+        {
+          "title": "Row 6 — Delmont Insurance, Claims Assistant",
+          "body": "Company: Delmont Insurance. Role: Claims Assistant. Applied Date: 2026-05-12. Stage: Closed. Next Action Date: (leave blank). Contact: —. Resume Version: resume-claims-v1. Closed rows stay in the sheet as a record of where you applied, but with no next action date they never appear as overdue."
+        }
+      ]
+    },
+    {
+      "id": "stage-dropdown",
+      "title": "Step 2: Lock the stage list with a dropdown",
+      "body": "The most common way a tracking sheet fails is stage drift: Applied, applied, Applied-2, waiting, WAITING, chased. Free text stages cannot be counted or filtered reliably. Fix the list with data validation:\n\n1. Select the whole of column D (click the column letter D).\n2. Choose Data → Data validation.\n3. Add a rule of type Dropdown, and enter the five stages: Applied, Screening, Interview, Offer, Closed.\n4. Set \"If the data is invalid\" to Reject input, and click Done.\n\nNow column D only accepts those five values. Applied means submitted with no substantive reply; Screening covers recruiter checks; Interview covers interviews and their preparation; Offer means an offer is being discussed; Closed covers rejections, withdrawals and processes you have stopped. If a genuine new situation appears, edit the validation rule once rather than typing a new label into a cell — every row stays consistent. The dropdown also matters later: the formula in the next step excludes Closed by matching its exact text."
+    },
+    {
+      "id": "follow-up-formula",
+      "title": "Step 3: Add the follow-up due formula",
+      "body": "The follow-up rule is one condition: a row is due when its Next Action Date is today or earlier and its stage is not Closed. Put this formula in a helper column, say I2, and fill it down:\n\n=IF(OR($E2=\"\", $D2=\"Closed\"), \"\", IF($E2<=TODAY(), \"DUE\", \"\"))\n\nReading it from the inside: if the next action date is empty or the stage is Closed, the row stays blank; otherwise TODAY() is compared against the next action date, and any date of today or before produces DUE. With the sample rows and today's date of 2026-06-05, row 5 (Ashgate, next action 2026-05-27) and row 2 (Harlow, next action 2026-06-08) behave differently: Ashgate shows DUE and Harlow stays blank. Row 6 stays blank because its stage is Closed, exactly as intended.\n\nState plainly what a sheet still cannot do for you: TODAY() only recalculates when the sheet is open, so nothing surfaces until you open the file and look; the DUE flags sit in a column, not a prioritised daily list; and if you sort, filter or copy rows, the filled-down formula must be re-checked by hand each day — a dragged range that stops one row short silently skips an application. The formula is honest, but it is upkeep you perform yourself."
+    },
+    {
+      "id": "export-and-import",
+      "title": "Step 4: Export the sheet and import it into the tracker",
+      "body": "Once the sheet holds your live records, you can carry it into the tracker in one pass. The tool's [how-to guide](/how-to-track-job-applications/) explains the method behind the fields; here is the mechanical move:\n\n1. In Google Sheets, choose File → Download → Comma Separated Values (.csv). Sheets exports the current sheet, headers included.\n2. Open the [tracker on the home page](/) and start the CSV import.\n3. Map each CSV column to the tracker's field — Company to Company, Role to Role, Applied Date to Applied Date, Stage to Stage, Next Action Date to Due Date, and Resume Version to Resume Version.\n4. Check the preview: each row should show its values in the right fields, dates recognised as dates, and stage names matching the tracker's list.\n5. Confirm the import.\n\nTwo things the preview protects you from. First, rows already in the tracker are flagged as duplicates rather than silently added, so you can import the same file twice while tidying up without doubling your records. Second, cell values containing commas or quotes are handled safely, so a contact entry like \"Nair, Priya\" arrives intact. One caution on the sheet side: delete the helper formula column before downloading, or it will arrive in the CSV as an ordinary text column with DUE values in it."
+    },
+    {
+      "id": "sheet-vs-tool",
+      "title": "Where the sheet ends and the tracker begins",
+      "body": "Both do the same job, and it is worth knowing exactly where the handover happens. The sheet is a fine record: it holds your rows anywhere Google holds spreadsheets, and the formula flags due follow-ups when you open it. What it needs from you is daily upkeep — the formula range maintained, the dropdown list respected, the sort and filter state remembered — and even then it answers \"what is flagged in this column\", not \"who do I chase this morning, in order\".\n\nThe tracker computes today's due follow-ups itself: open it and the Today view is the list, built from your next action dates, with closed applications not counted as overdue no matter what dates they carry. There is no formula to maintain and no range to re-check, because the due calculation runs on your device every time you open the page. Your records stay local, and you can export a CSV backup at any time — so the sheet remains yours if you ever want it back. The practical arrangement most people settle on: keep the sheet while you are still gathering applications, import it when the follow-up work becomes the daily job, and let the tool take over the chasing."
+    },
+    {
+      "id": "next-steps",
+      "title": "Next steps",
+      "body": "Build the sheet with the seven columns, add the dropdown and the formula, and use it for a few days. If you find yourself opening the file each morning just to read the DUE column, that is the moment to move the records into the tracker: [open the free tracker](/) and import the CSV you already have. For the wider method — fields, stages and the morning check — the [job search spreadsheet guide](/job-search-spreadsheet/) has a ready-made template with the same structure."
+    }
+  ],
+  "faq": []
+}
