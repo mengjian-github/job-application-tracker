@@ -247,17 +247,6 @@
       "navLabel": "Spreadsheet template",
       "lastModified": "2026-12-24",
       "canonical": "/job-search-spreadsheet/"
-    },
-    {
-      "path": "/google-sheets-job-application-tracker/",
-      "contentKey": "google-sheets-job-application-tracker",
-      "role": "guide",
-      "title": "Job Application Tracker Google Sheets Template + Formula",
-      "description": "Copy a seven-column job application tracker Google Sheets layout, add stage dropdowns and a follow-up formula, then export CSV and import it here.",
-      "index": true,
-      "navLabel": "Google Sheets tracker",
-      "lastModified": "2026-12-24",
-      "canonical": "/google-sheets-job-application-tracker/"
     }
   ],
   "nav": [
