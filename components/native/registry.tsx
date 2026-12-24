@@ -33,6 +33,7 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/refund/": RefundPage,
   "/terms/": TermsPage,
   "/how-to-track-job-applications/": GuidePage,
+  "/google-sheets-job-application-tracker/": GuidePage,
   "/job-search-spreadsheet/": JobSearchSpreadsheetPage,
 };
 

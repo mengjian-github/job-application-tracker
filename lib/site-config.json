@@ -210,6 +210,23 @@
       "lastModified": "2026-12-22"
     },
     {
+      "path": "/google-sheets-job-application-tracker/",
+      "contentKey": "google-sheets-job-application-tracker",
+      "title": "Build a Google Sheets Job Application Tracker in Seven Columns",
+      "description": "Copy the seven Google Sheets columns for job hunting, add the follow-up =TODAY()+7 formulas, set the dropdowns, and import your list as CSV.",
+      "index": true,
+      "canonical": "/google-sheets-job-application-tracker/",
+      "navLabel": "Google Sheets tracker",
+      "role": "guide",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/google-sheets-job-application-tracker/",
+      "coverageMode": "direct_screen",
+      "lastModified": "2026-12-24"
+    },
+    {
       "path": "/how-to-track-job-applications/",
       "contentKey": "how-to-track-job-applications",
       "role": "guide",
@@ -240,6 +257,10 @@
     {
       "label": "How to Track Applications",
       "href": "/how-to-track-job-applications/"
+    },
+    {
+      "label": "Google Sheets tracker",
+      "href": "/google-sheets-job-application-tracker/"
     },
     {
       "label": "Spreadsheet template",
