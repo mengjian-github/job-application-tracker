@@ -81,7 +81,7 @@
     {
       "id": "morning-check",
       "title": "Step 4: Do the five-minute morning check",
-      "body": "Once a day, open the tracker and work the Today list from top to bottom, dealing with overdue and due-today items first. For each application, either complete the Next Action and record what follows, or deliberately reschedule it with a realistic new Due Date. Update Stage when the employer's position has genuinely changed, and close the row if the process is over. Stop when Today is clear. You are not trying to work on every application every day; you are making sure every open application has a decided next step."
+      "body": "Once a day, open the tracker and work the Today list from top to bottom, dealing with overdue and due-today items first. If you would rather keep the records in a sheet first, the [job search spreadsheet template](/job-search-spreadsheet/) has the seven columns, the stages and a migration path from your own file. For each application, either complete the Next Action and record what follows, or deliberately reschedule it with a realistic new Due Date. Update Stage when the employer's position has genuinely changed, and close the row if the process is over. Stop when Today is clear. You are not trying to work on every application every day; you are making sure every open application has a decided next step."
     },
     {
       "id": "starter-csv",
@@ -141,7 +141,7 @@
     },
     {
       "question": "Can I adapt this method while keeping a larger spreadsheet for research?",
-      "answer": "Yes. Keep salary research, commute notes and employer background in your research sheet, but maintain the operational fields and follow-up rules in the tracker. Import or update only when you decide to act on an opportunity, so the follow-up view stays focused on live commitments."
+      "answer": "Yes. Keep salary research, commute notes and employer background in your research sheet, but maintain the operational fields and follow-up rules in the tracker. The [job search spreadsheet template](/job-search-spreadsheet/) lays out the nine-column version of that sheet and how to migrate it. Import or update only when you decide to act on an opportunity, so the follow-up view stays focused on live commitments."
     }
   ]
 }

@@ -121,6 +121,12 @@ export default function GuidePage({ content }: { content: Record<string, unknown
                 — the Today view, board and table this guide describes.
               </li>
               <li>
+                <a className="jt-link" href="/job-search-spreadsheet/">
+                  Job search spreadsheet template
+                </a>{" "}
+                — the nine columns, a filled example row and the five steps to set the sheet up.
+              </li>
+              <li>
                 <a className="jt-link" href="/pricing/">
                   Pricing
                 </a>{" "}

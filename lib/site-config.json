@@ -219,6 +219,17 @@
       "navLabel": "How to Track Applications",
       "lastModified": "2026-12-23",
       "canonical": "/how-to-track-job-applications/"
+    },
+    {
+      "path": "/job-search-spreadsheet/",
+      "contentKey": "job-search-spreadsheet",
+      "role": "guide",
+      "title": "Job Search Spreadsheet Template: Columns + Example Row",
+      "description": "Ready-to-use job search spreadsheet template: the columns, a filled example row, and 5 steps to set it up in Google Sheets — then import it into the tracker.",
+      "index": true,
+      "navLabel": "Spreadsheet template",
+      "lastModified": "2026-12-24",
+      "canonical": "/job-search-spreadsheet/"
     }
   ],
   "nav": [
@@ -229,6 +240,10 @@
     {
       "label": "How to Track Applications",
       "href": "/how-to-track-job-applications/"
+    },
+    {
+      "label": "Spreadsheet template",
+      "href": "/job-search-spreadsheet/"
     },
     {
       "label": "Pricing",
@@ -1080,6 +1095,10 @@
         {
           "label": "How to Track Applications",
           "href": "/how-to-track-job-applications/"
+        },
+        {
+          "label": "Spreadsheet template",
+          "href": "/job-search-spreadsheet/"
         },
         {
           "label": "Pricing",
