@@ -87,6 +87,6 @@ SHIPSITE_PROJECT_ID = "prj_6dc53cae-151"
 
 [[env.production.d1_databases]]
 binding = "DB"
-database_name = "job-application-tracker"
-database_id = "cc067fe9-29c1-4eda-8395-c06bfaf9bc82"
+database_name = "shipsite-production-6dbe36767ffc11369d3fbf5ef68eeb21"
+database_id = "3445d687-e246-46a1-a4e9-79cda88ef1f9"
 migrations_dir = "migrations"

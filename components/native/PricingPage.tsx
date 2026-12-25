@@ -250,42 +250,103 @@ export default function PricingPage({ content }: { content: Record<string, unkno
               aria-labelledby={`${sec.id}-title`}
             >
               <h2 id={`${sec.id}-title`}>{sec.title}</h2>
-              {sec.body
-                ? sec.body.split("\n\n").map((p, i) => (
-                    <p key={i} className="jt-prose">
-                      {renderCopy(p)}
-                    </p>
-                  ))
-                : null}
-              {sec.items?.length ? <SectionItems items={sec.items} /> : null}
-              {sec.table ? (
-                <div className="ss-scroll jt-compare">
-                  <table className="jt-table">
-                    <caption className="jt-compare-caption">
-                      {sec.table.caption ?? "Free and Pro, side by side"}
-                    </caption>
-                    <thead>
-                      <tr>
-                        {sec.table.columns.map((h, i) => (
-                          <th key={i} scope="col">
-                            {h}
-                          </th>
-                        ))}
-                      </tr>
-                    </thead>
-                    <tbody>
-                      {sec.table.rows.map((row) => (
-                        <tr key={row.cells[0]}>
-                          <th scope="row">{row.cells[0]}</th>
-                          {row.cells.slice(1).map((cell, i) => (
-                            <td key={i}>{cell}</td>
+              {sec.id === "plans" ? (
+                <>
+                  <div className="jt-split jt-plans-split">
+                    <div>
+                      {sec.body
+                        ? sec.body.split("\n\n").map((p, i) => (
+                            <p key={i} className="jt-prose">
+                              {renderCopy(p)}
+                            </p>
+                          ))
+                        : null}
+                    </div>
+                    {sec.table ? (
+                      <aside className="jt-aside jt-plans-aside" aria-label={sec.table.caption ?? sec.title}>
+                        <div className="ss-scroll jt-compare">
+                          <table className="jt-table">
+                            <caption className="jt-compare-caption">
+                              {sec.table.caption ?? "Free and Pro, side by side"}
+                            </caption>
+                            <thead>
+                              <tr>
+                                {sec.table.columns.map((h, i) => (
+                                  <th key={i} scope="col">
+                                    {h}
+                                  </th>
+                                ))}
+                              </tr>
+                            </thead>
+                            <tbody>
+                              {sec.table.rows.map((row) => (
+                                <tr key={row.cells[0]}>
+                                  <th scope="row">{row.cells[0]}</th>
+                                  {row.cells.slice(1).map((cell, i) => (
+                                    <td key={i}>{cell}</td>
+                                  ))}
+                                </tr>
+                              ))}
+                            </tbody>
+                          </table>
+                        </div>
+                      </aside>
+                    ) : null}
+                  </div>
+                  {sec.items?.length ? (
+                    <div className="jt-plan-grid">
+                      {sec.items.map((raw, i) => {
+                        const item = typeof raw === "string" ? { title: raw, body: undefined } : raw;
+                        return (
+                          <div className="jt-plan-card" key={i}>
+                            <h3 className="jt-plan-card-title">{renderCopy(item.title, `${i}-t`)}</h3>
+                            {item.body ? <p className="jt-plan-card-body">{renderCopy(item.body, `${i}-`)}</p> : null}
+                          </div>
+                        );
+                      })}
+                    </div>
+                  ) : null}
+                </>
+              ) : (
+                <>
+                  {sec.body
+                    ? sec.body.split("\n\n").map((p, i) => (
+                        <p key={i} className="jt-prose">
+                          {renderCopy(p)}
+                        </p>
+                      ))
+                    : null}
+                  {sec.items?.length ? <SectionItems items={sec.items} /> : null}
+                  {sec.table ? (
+                    <div className="ss-scroll jt-compare">
+                      <table className="jt-table">
+                        <caption className="jt-compare-caption">
+                          {sec.table.caption ?? "Free and Pro, side by side"}
+                        </caption>
+                        <thead>
+                          <tr>
+                            {sec.table.columns.map((h, i) => (
+                              <th key={i} scope="col">
+                                {h}
+                              </th>
+                            ))}
+                          </tr>
+                        </thead>
+                        <tbody>
+                          {sec.table.rows.map((row) => (
+                            <tr key={row.cells[0]}>
+                              <th scope="row">{row.cells[0]}</th>
+                              {row.cells.slice(1).map((cell, i) => (
+                                <td key={i}>{cell}</td>
+                              ))}
+                            </tr>
                           ))}
-                        </tr>
-                      ))}
-                    </tbody>
-                  </table>
-                </div>
-              ) : null}
+                        </tbody>
+                      </table>
+                    </div>
+                  ) : null}
+                </>
+              )}
             </section>
           ))}
 

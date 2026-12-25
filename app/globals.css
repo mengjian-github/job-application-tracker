@@ -381,3 +381,45 @@ table.jt-table td.is-num {
     scroll-behavior: auto !important;
   }
 }
+
+.jt-plans-split {
+  margin-bottom: var(--space-5, 24px);
+  max-width: 80ch;
+  margin-inline: auto;
+}
+
+.jt-plans-aside .jt-table-wrap {
+  overflow-x: auto;
+}
+
+.jt-plan-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-4, 16px);
+}
+
+.jt-plan-card {
+  border: 1px solid var(--line);
+  border-radius: var(--radius-control);
+  background: var(--surface);
+  padding: var(--space-4, 16px);
+}
+
+.jt-plan-card-title {
+  margin: 0 0 var(--space-2xs, 8px);
+  font-size: var(--text-h3, 1.15rem);
+  line-height: 1.25;
+}
+
+.jt-plan-card-body {
+  margin: 0;
+  max-width: none;
+  line-height: 1.6;
+  text-wrap: pretty;
+}
+
+@media (max-width: 960px) {
+  .jt-plan-grid {
+    grid-template-columns: 1fr;
+  }
+}
