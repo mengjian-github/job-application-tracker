@@ -32,6 +32,10 @@ migrations_dir = "migrations"
 [env.preview]
 name = "job-application-tracker-net-preview"
 workers_dev = true
+# Sign-in is production-only (owner-accounts.md): the site's GOOGLE_CLIENT_ID /
+# GOOGLE_CLIENT_SECRET are never declared as preview vars, never bound to the
+# preview Worker, and SHIPSITE_SIGN_IN_PREVIEW is empty — a preview visitor is
+# offered the free-first experience, never a shared or borrowed account.
 
 [env.preview.assets]
 directory = "dist"

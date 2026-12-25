@@ -282,14 +282,11 @@ export async function grantPro(env, db, providerOrderId) {
 export async function webhook(env, req) {
   const db = env.DB;
   if (!db) return json({ error: "backend_unavailable" }, 503);
-  const secret = env.PAYMENT_WEBHOOK_SECRET;
+  const secret = env.PAYMENT_WEBHOOK_SECRET || env.STRIPE_WEBHOOK_SECRET || "";
   const payload = await req.text();
   const sig = req.headers.get("stripe-signature") || "";
 
-  if (!secret) {
-    // No signing secret bound yet: acknowledge without granting anything.
-    return json({ received: true, note: "webhook_secret_missing" });
-  }
+  if (!secret) return json({ error: "webhook_secret_missing" }, 503);
 
   const event = await verifyStripeSignature(payload, sig, secret);
   if (!event) return json({ error: "bad_signature" }, 400);
@@ -298,11 +295,45 @@ export async function webhook(env, req) {
   if (typeof event.id !== "string" || !event.id) return json({ error: "event_id_required" }, 400);
 
   try {
-    const note = await processStripeEvent(env, db, event);
-    return json({ received: true, ...(note || {}) });
+    const result = await fulfillStripeEvent(event, env);
+    if (!result || result.received !== true) return json({ error: "fulfillment_unconfirmed" }, 500);
+    return json({ received: true, ...(result.duplicate ? { duplicate: true } : {}) });
   } catch (err) {
-    return json({ error: String(err?.message || err) }, 400);
+    return json({ error: String(err?.message || err) }, 500);
   }
+}
+
+// Shared fulfillment for an ALREADY VERIFIED Stripe event: the signed webhook
+// verifies the signature and calls this, and the Shipsite relay (verified by
+// handleShipsiteRelay) calls this. No signature or relay secret is checked
+// here. Dedupe spans both entry points: the Stripe event id is recorded once
+// in stripe_events, and each order's business effect is idempotent through
+// the plans and checkout_events primary keys. It answers { received: true }
+// only after every DB write has committed, and throws on failure.
+export async function fulfillStripeEvent(event, env) {
+  if (!event || typeof event !== "object") throw new Error("invalid_event");
+  const db = env?.DB;
+  if (!db) throw new Error("backend_unavailable");
+  const eventId = typeof event.id === "string" ? event.id.trim() : "";
+  if (!eventId) throw new Error("event_id_required");
+
+  // The event's mode must match the mode of the key this Worker charges
+  // with: a live event never grants on the preview, a test event never
+  // grants in production.
+  if (typeof event.livemode === "boolean" && event.livemode !== (paymentMode(env) === "live")) {
+    return { received: true, note: "mode_mismatch" };
+  }
+
+  const seen = await db.prepare("SELECT event_id FROM stripe_events WHERE event_id = ?").bind(eventId).first();
+  if (seen) return { received: true, duplicate: true };
+
+  await processStripeEvent(env, db, event);
+
+  await db
+    .prepare("INSERT OR IGNORE INTO stripe_events (event_id, event_type, processed_at) VALUES (?, ?, ?)")
+    .bind(eventId, String(event.type || "").slice(0, 120), new Date().toISOString())
+    .run();
+  return { received: true };
 }
 
 // The one event processor the webhook and the relay share. Every actual
@@ -323,11 +354,7 @@ export async function processStripeEvent(env, db, event) {
 
   if (type === "checkout.session.completed" || type === "checkout.session.async_payment_succeeded") {
     await assertEventMatchesCheckout(env, db, obj);
-    try {
-      await grantPro(env, db, obj.id);
-    } catch (err) {
-      return { error: String(err?.message || err) };
-    }
+    await grantPro(env, db, obj.id);
   } else if (type === "invoice.paid") {
     const sub = obj.subscription;
     const subId = typeof sub === "string" ? sub : sub?.id;

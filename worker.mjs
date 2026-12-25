@@ -203,6 +203,13 @@ import { handleContact as contactMessage } from "./backend/contact.mjs";
 import { handleEvents } from "./backend/events.mjs";
 import { payStatus, checkout as payCheckout, payReturn, webhook as payWebhook, payPlan, relay as payRelay } from "./backend/pay.mjs";
 import { authConfig as accountConfig, authGoogleStart as accountStart, authGoogleCallback as accountCallback, authMe as accountMe, authLogout as accountLogout } from "./backend/auth.mjs";
+// Shipsite platform bridge (read-only kit, rewritten by the build; never edit).
+// Mounted in fetch() before every site handler, so tenant sign-in and the
+// signed relay reach the platform first; each returns null when the request
+// is not theirs, and the site's own handlers below stay the fallback.
+import { handleShipsiteAuth } from "./lib/shipsite-auth.mjs";
+import { handleShipsiteRelay } from "./lib/shipsite-relay.mjs";
+import { fulfillStripeEvent } from "./backend/pay.mjs";
 
 function json(data, status = 200, headers = {}) {
   return new Response(JSON.stringify(data), {
@@ -232,6 +239,14 @@ async function apiRouter(request, env) {
 
 export default {
   async fetch(request, env, ctx) {
+    // Shipsite bridge: tenant sign-in (broker-backed Google callback, session
+    // cookie, /api/auth/me|logout when the bridge pair is bound) and the
+    // signed payment relay. Both return null for requests they do not own, so
+    // the site's own handlers still answer without the bridge.
+    const authResponse = await handleShipsiteAuth(request, env, { projectId: env.SHIPSITE_PROJECT_ID });
+    if (authResponse) return authResponse;
+    const relayResponse = await handleShipsiteRelay(request, env, { projectId: env.SHIPSITE_PROJECT_ID, fulfill: (event, e) => fulfillStripeEvent(event, e) });
+    if (relayResponse) return relayResponse;
     if (new URL(request.url).pathname.startsWith("/api/")) {
       try {
         return await apiRouter(request, env);
