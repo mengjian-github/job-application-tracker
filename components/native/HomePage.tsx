@@ -13,6 +13,17 @@ const RECORD_FIELDS: { field: string; detail: string }[] = [
   { field: "Contact and resume version", detail: "Who you spoke to, which resume went out" },
   { field: "Status and next action", detail: "Stage, plus the next step and its due date" },
 ];
+const TEMPLATE_COLUMNS: { field: string; detail: string }[] = [
+  { field: "Company", detail: "Who is hiring — the name you will search for later" },
+  { field: "Role", detail: "The job title as the posting words it" },
+  { field: "Stage", detail: "Applied, screening, interview, offer, closed" },
+  { field: "Date applied", detail: "When the application went out" },
+  { field: "Due date", detail: "The next date that needs action from you" },
+  { field: "Next action", detail: "The one step that moves it forward" },
+  { field: "Notes", detail: "The posting, contacts and anything said" },
+  { field: "Resume version", detail: "Which resume you sent for this application" },
+];
+
 import type { NativeRouteProps } from "./registry";
 
 const config = siteConfig;
@@ -77,22 +88,22 @@ export default function HomePage({ route, content }: NativeRouteProps) {
                 ))
               : null}
             {sec.items?.length ? (
-              <div className={sec.id === "record" ? "jt-section-rows jt-section-rows--with-aside" : "jt-section-rows"}>
+              <div className={sec.id === "record" || sec.id === "template" ? "jt-section-rows jt-section-rows--with-aside" : "jt-section-rows"}>
                 <div>
                   <SectionItems items={sec.items} />
                 </div>
-                {sec.id === "record" ? (
-                  <aside className="jt-section-aside" aria-label="Fields each entry keeps">
+                {sec.id === "record" || sec.id === "template" ? (
+                  <aside className="jt-section-aside" aria-label={sec.id === "template" ? "Columns a job application tracker template needs" : "Fields each entry keeps"}>
                     <table className="jt-table jt-table--compact">
-                      <caption className="sr-only">Fields each application entry keeps</caption>
+                      <caption className="sr-only">{sec.id === "template" ? "Columns a job application tracker template needs" : "Fields each application entry keeps"}</caption>
                       <thead>
                         <tr>
                           <th scope="col">Field</th>
-                          <th scope="col">Kept with the entry</th>
+                          <th scope="col">{sec.id === "template" ? "What it answers" : "Kept with the entry"}</th>
                         </tr>
                       </thead>
                       <tbody>
-                        {RECORD_FIELDS.map((row) => (
+                        {(sec.id === "template" ? TEMPLATE_COLUMNS : RECORD_FIELDS).map((row) => (
                           <tr key={row.field}>
                             <th scope="row">{row.field}</th>
                             <td>{row.detail}</td>
