@@ -8,7 +8,7 @@ One line per entry: `- date · what — why: reason (from where)`.
 An owner decision that relays your words reads `- date · intent — owner's words: "…" — examples, not rules: … — why: …`: your words kept verbatim, the intent in one sentence, and what you named only as an example.
 
 ## Owner decisions
-_(none yet)_
+- 2026-12-25 · Keep the site's pages and pricing as they are, and wire only the shared sign-in and payment modules plus the isolated preview and production D1 bindings and worker-first API handling in wrangler.toml. — owner's words: "never create pages or change pricing, and set the verified isolated preview and production D1 bindings and worker-first API handling in wrangler.toml" — why: The operator scoped this round strictly to mounting the platform modules and configuring bindings without any page or pricing changes. (from owner)
 
 ## Never do
 _(none yet)_

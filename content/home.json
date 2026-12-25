@@ -55,6 +55,25 @@
       ]
     },
     {
+      "id": "template",
+      "title": "The job application tracker template, ready to use",
+      "body": "A job application tracker template is a table with one row per application and a column for each thing you need later: company, role, stage, date applied, due date, next action, notes and resume version. Build that by hand in a spreadsheet and you spend the first hour formatting. Here the template is the tool, free with no sign-up: start blank and add applications straight into those fields, or load the clearly marked sample set to see how a full tracker reads, and reset it whenever you like. Already keep a spreadsheet? CSV import is one-click template setup — export, map your columns to these fields, check the preview, and your history fills the same template.",
+      "items": [
+        {
+          "title": "The columns that matter",
+          "body": "Company, role, stage, date applied, due date, next action, notes and resume version — every field a follow-up needs, nothing you have to invent."
+        },
+        {
+          "title": "Start blank or try the sample",
+          "body": "Open the page and the template is empty and yours. The clearly marked sample set is one click away, and one reset takes it back out."
+        },
+        {
+          "title": "One-click setup from CSV",
+          "body": "Import an existing spreadsheet with column mapping and a preview, and your rows become template entries with duplicates flagged."
+        }
+      ]
+    },
+    {
       "id": "move",
       "title": "Bring your job search spreadsheet over",
       "body": "If your search lives in Google Sheets or Excel, export it as CSV and import it here with column mapping and a preview before anything is saved. Duplicate rows are flagged, not silently added.",
