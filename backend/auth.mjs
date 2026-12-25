@@ -128,21 +128,74 @@ export async function authGoogleCallback(env, url) {
   });
 }
 
+// Read the shipsite_session cookie's SHA-256 token hash against the
+// shipsite_sessions table written by the Shipsite auth module (see
+// migrations/0002). Existing legacy jt_session KV rows stay valid too.
+async function sha256Hex(value) {
+  const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(value));
+  return [...new Uint8Array(digest)].map((b) => b.toString(16).padStart(2, "0")).join("");
+}
+
+function readCookie(req, name) {
+  const match = (req.headers.get("cookie") || "").match(new RegExp(`(?:^|; )${name}=([^;]+)`));
+  return match ? decodeURIComponent(match[1]) : "";
+}
+
+async function shipsiteSession(env, req) {
+  const db = env.DB;
+  const token = readCookie(req, "shipsite_session");
+  if (!db || !token) return null;
+  const tokenHash = await sha256Hex(token);
+  const row = await db
+    .prepare("SELECT id, user_sub, user_email, user_name, user_picture, expires_at FROM shipsite_sessions WHERE token_hash = ? LIMIT 1")
+    .bind(tokenHash)
+    .first();
+  if (!row) return null;
+  if (!row.expires_at || new Date(row.expires_at).getTime() <= Date.now()) return null;
+  return row;
+}
+
+function wantsJson(req) {
+  const accept = req.headers.get("accept") || "";
+  return req.headers.get("x-requested-with") === "fetch" || accept.includes("application/json") || accept.includes("*/*");
+}
+
 export async function authMe(env, req) {
-  const session = await getSession(env, req);
-  if (!session) return json({ signedIn: false });
-  return json({ signedIn: true, email: session.email || "", sub: session.sub });
+  const session = (await shipsiteSession(env, req)) || (await getSession(env, req));
+  if (!session) return json({ signedIn: false }, 401);
+  const name = session.user_name || (session.email ? String(session.email).split("@")[0] : "");
+  return json({
+    signedIn: true,
+    user: { email: session.user_email || session.email || "", name, picture: session.user_picture || "" },
+    plan: "free",
+    subscription: false,
+  });
 }
 
 export async function authLogout(env, req) {
-  const session = await getSession(env, req);
+  const db = env.DB;
   const kv = env.SESSIONS;
-  if (session && kv) await kv.delete(`sess:${session.sid}`);
-  return json(
-    { signedIn: false },
-    200,
-    { "set-cookie": `${SESSION_COOKIE}=; Path=/; HttpOnly; SameSite=Lax; Max-Age=0` }
-  );
+  // Revoke whichever session kind the cookies point at.
+  const token = readCookie(req, "shipsite_session");
+  if (db && token) {
+    const tokenHash = await sha256Hex(token);
+    await db.prepare("DELETE FROM shipsite_sessions WHERE token_hash = ?").bind(tokenHash).run();
+  }
+  const legacy = await getSession(env, req);
+  if (legacy && kv) await kv.delete(`sess:${legacy.sid}`);
+  const cleared = [
+    `shipsite_session=; Path=/; HttpOnly; SameSite=Lax; Max-Age=0`,
+    `shipsite_session_hint=; Path=/; SameSite=Lax; Max-Age=0`,
+    `${SESSION_COOKIE}=; Path=/; HttpOnly; SameSite=Lax; Max-Age=0`,
+  ].join(", ");
+  const browserNav = !wantsJson(req);
+  if (browserNav) {
+    return new Response(null, {
+      status: 303,
+      headers: { location: "/", "set-cookie": cleared, "cache-control": "no-store" },
+    });
+  }
+  return json({ signedIn: false }, 200, { "set-cookie": cleared });
 }
 
 function redirect(location) {

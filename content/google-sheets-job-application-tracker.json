@@ -63,6 +63,21 @@
       "body": "Both do the same job, and it is worth knowing exactly where the handover happens. The sheet is a fine record: it holds your rows anywhere Google holds spreadsheets, and the formula flags due follow-ups when you open it. What it needs from you is daily upkeep — the formula range maintained, the dropdown list respected, the sort and filter state remembered — and even then it answers \"what is flagged in this column\", not \"who do I chase this morning, in order\".\n\nThe tracker computes today's due follow-ups itself: open it and the Today view is the list, built from your next action dates, with closed applications not counted as overdue no matter what dates they carry. There is no formula to maintain and no range to re-check, because the due calculation runs on your device every time you open the page. Your records stay local, and you can export a CSV backup at any time — so the sheet remains yours if you ever want it back. The practical arrangement most people settle on: keep the sheet while you are still gathering applications, import it when the follow-up work becomes the daily job, and let the tool take over the chasing."
     },
     {
+      "id": "troubleshooting",
+      "title": "Troubleshooting: when the sheet stops being honest",
+      "body": "Three failures account for nearly every broken tracking sheet, and each has a decision rule you can apply in a minute. Work down this list before rebuilding anything — the fault is almost always in one cell range, not the whole design."
+    },
+    {
+      "id": "decision-criteria",
+      "title": "Deciding between fixing the sheet and moving on",
+      "body": "Use these criteria to choose, rather than loyalty to a file you built. Ask three questions. First, does the DUE column name the right rows every morning without you repairing it? If you have edited a formula range twice this week, the sheet has become a second job. Second, can you answer \\\"who do I chase first\\\" in under a minute by glancing at it? Sorting a table by hand each day means the sheet is a record, not a tracker. Third, do you trust it when you are away from your laptop? A sheet that only recalculates when opened goes stale in a pocket. Fixing is right when the problem is one formula, one validation rule or one mis-set date format, and the rest of the habit works. Moving is right when the upkeep itself is the problem: no repair to the sheet removes the daily maintenance, because a spreadsheet flags cells while a tracker decides what to do next. Most people fix once, then move when the same failure returns within a fortnight."
+    },
+    {
+      "id": "workbook-example",
+      "title": "A week with the sheet, worked end to end",
+      "body": "Here is the whole cycle with the sample rows above, so you can see where the hour goes. Monday 2026-06-08, 9am: open the sheet; I2 shows DUE for Ashgate; you email careers@ashgate.example, change its stage to Screening and its next action date to 2026-06-15; the DUE flag clears immediately. Wednesday: a rejection arrives from Delmont; you set its stage to Closed and clear its date, and it drops out of every future count. Friday 2026-06-12: you re-open and notice Harlow's check-in is tomorrow, so you draft the follow-up now rather than reading the flag on Saturday. That evening you spend ten minutes on the upkeep itself: checking the formula still reaches the last row, confirming nothing was typed as text in the date columns, and removing the sort before tomorrow. Nothing here was hard, and that is the honest review: the sheet works, and it costs roughly ten minutes of supervision a week to keep it working. The tracker replaces the supervision, not the judgement — the follow-up emails are still yours to write."
+    },
+    {
       "id": "next-steps",
       "title": "Next steps",
       "body": "Build the sheet with the seven columns, add the dropdown and the formula, and use it for a few days. If you find yourself opening the file each morning just to read the DUE column, that is the moment to move the records into the tracker: [open the free tracker](/) and import the CSV you already have. For the wider method — fields, stages and the morning check — the [job search spreadsheet guide](/job-search-spreadsheet/) has a ready-made template with the same structure."
